@@ -2,105 +2,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EARNTUBE INDIA</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101010;
-      color: white;
-    }
-    header {
-      background: #191919;
-      padding: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid #e50914;
-    }
-    .logo { color: #ffcc33; font-size: 20px; font-weight: bold; }
-    select, button {
-      padding: 10px;
-      border: 0;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-    main { padding: 22px 16px; text-align: center; }
-    h1 { color: #ffcc33; }
-    .tagline { color: #ddd; }
-    .menu {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-top: 28px;
-    }
-    .item {
-      background: #222;
-      padding: 25px 10px;
-      border-radius: 12px;
-      border: 1px solid #444;
-      font-size: 17px;
-    }
-    .login {
-      margin-top: 25px;
-      background: #e50914;
-      color: white;
-      font-weight: bold;
-      padding: 14px 25px;
-      font-size: 16px;
-    }
-    footer { text-align: center; color: #aaa; padding: 25px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EARNTUBE INDIA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{padding:18px;background:#191919;border-bottom:2px solid red;display:flex;justify-content:space-between}
+.logo{color:#ffcc33;font-weight:bold}
+main{text-align:center;padding:25px 15px}
+h1{color:#ffcc33}
+button,select{padding:12px;margin:7px;border:0;border-radius:7px}
+.login{background:#e50914;color:white}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
+.item{background:#222;padding:25px 8px;border-radius:10px}
+.hidden{display:none}
+#message{overflow-wrap:anywhere;color:#ffcc33}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">EARNTUBE INDIA</div>
-    <select id="language" onchange="changeLanguage()">
-      <option value="en">English</option>
-      <option value="hi">हिंदी</option>
-    </select>
-  </header>
+<header>
+<div class="logo">EARNTUBE INDIA</div>
+<select id="language">
+<option value="" selected disabled>Choose Language</option>
+<option value="en">English</option>
+<option value="hi">हिंदी</option>
+</select>
+</header>
 
-  <main>
-    <h1 id="heading">WATCH • CREATE • EARN</h1>
-    <p class="tagline" id="subtitle">Watch videos, create content and earn rewards.</p>
+<main>
+<section id="languagePrompt">
+<h1>Choose Your Language</h1>
+<p>Hindi or English चुनें</p>
+</section>
 
-    <div class="menu">
-      <div class="item" id="clips">🎬 Clips</div>
-      <div class="item" id="videos">📺 Videos</div>
-      <div class="item" id="upload">⬆️ Upload</div>
-      <div class="item" id="wallet">💰 Wallet</div>
-      <div class="item" id="profile">👤 Profile</div>
-      <div class="item" id="posts">📝 Posts</div>
-    </div>
+<section id="app" class="hidden">
+<h1 id="heading">WATCH • CREATE • EARN</h1>
+<p id="subtitle">Watch videos, create content and earn rewards.</p>
+<div class="menu">
+<div class="item" id="clips">🎬 Clips</div>
+<div class="item" id="videos">📺 Videos</div>
+<div class="item" id="upload">⬆️ Upload</div>
+<div class="item" id="wallet">💰 Wallet</div>
+<div class="item" id="profile">👤 Profile</div>
+<div class="item" id="posts">📝 Posts</div>
+</div>
+<p id="message">Please sign in with Google.</p>
+<button class="login" id="login">Continue with Google</button>
+<button id="logout" class="hidden">Logout</button>
+</section>
+</main>
 
-    <button class="login" id="login">Continue with Google</button>
-  </main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const firebaseConfig = {
+apiKey: "AIzaSyC730UgvO2I6XbTCi_bd1Je34BKnJoGsSk",
+authDomain: "earntube-india.firebaseapp.com",
+projectId: "earntube-india",
+storageBucket: "earntube-india.firebasestorage.app",
+messagingSenderId: "276096826228",
+appId: "1:276096826228:web:4b4cd111a86706803f4a21",
+measurementId: "G-CGY61K1MH6"
+};
 
-  <footer>© 2026 EARNTUBE INDIA</footer>
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth();
+const provider=new firebase.auth.GoogleAuthProvider();
+const languageSelect=document.getElementById("language");
+let lang=localStorage.getItem("earntubeLanguage")||"";
 
-  <script>
-    function changeLanguage() {
-      const lang = document.getElementById("language").value;
-      const hindi = lang === "hi";
+function showApp(){
+document.getElementById("languagePrompt").classList.toggle("hidden",!!lang);
+document.getElementById("app").classList.toggle("hidden",!lang);
+languageSelect.value=lang;
+if(lang) translate();
+}
 
-      document.getElementById("heading").textContent =
-        hindi ? "देखो • बनाओ • कमाओ" : "WATCH • CREATE • EARN";
-      document.getElementById("subtitle").textContent =
-        hindi ? "वीडियो देखो, कंटेंट बनाओ और रिवॉर्ड कमाओ।" :
-        "Watch videos, create content and earn rewards.";
-      document.getElementById("clips").textContent = hindi ? "🎬 क्लिप्स" : "🎬 Clips";
-      document.getElementById("videos").textContent = hindi ? "📺 वीडियो" : "📺 Videos";
-      document.getElementById("upload").textContent = hindi ? "⬆️ अपलोड" : "⬆️ Upload";
-      document.getElementById("wallet").textContent = hindi ? "💰 वॉलेट" : "💰 Wallet";
-      document.getElementById("profile").textContent = hindi ? "👤 प्रोफाइल" : "👤 Profile";
-      document.getElementById("posts").textContent = hindi ? "📝 पोस्ट" : "📝 Posts";
-      document.getElementById("login").textContent =
-        hindi ? "Google से जारी रखें" : "Continue with Google";
-    }
-  </script>
+function translate(){
+const hi=lang==="hi";
+const words={
+heading:hi?"देखो • बनाओ • कमाओ":"WATCH • CREATE • EARN",
+subtitle:hi?"वीडियो देखो, कंटेंट बनाओ और रिवॉर्ड कमाओ।":"Watch videos, create content and earn rewards.",
+clips:hi?"🎬 क्लिप्स":"🎬 Clips",
+videos:hi?"📺 वीडियो":"📺 Videos",
+upload:hi?"⬆️ अपलोड":"⬆️ Upload",
+wallet:hi?"💰 वॉलेट":"💰 Wallet",
+profile:hi?"👤 प्रोफाइल":"👤 Profile",
+posts:hi?"📝 पोस्ट":"📝 Posts"
+};
+for(const id in words)document.getElementById(id).textContent=words[id];
+document.getElementById("login").textContent=hi?"Google से जारी रखें":"Continue with Google";
+document.getElementById("logout").textContent=hi?"लॉग आउट":"Logout";
+}
+
+languageSelect.addEventListener("change",()=>{
+lang=languageSelect.value;
+localStorage.setItem("earntubeLanguage",lang);
+showApp();
+});
+
+document.getElementById("login").onclick=async()=>{
+try{await auth.signInWithRedirect(provider)}
+catch(e){document.getElementById("message").textContent=e.message}
+};
+
+document.getElementById("logout").onclick=()=>auth.signOut();
+
+auth.getRedirectResult().catch(e=>{
+document.getElementById("message").textContent=e.message;
+});
+
+auth.onAuthStateChanged(user=>{
+document.getElementById("login").classList.toggle("hidden",!!user);
+document.getElementById("logout").classList.toggle("hidden",!user);
+document.getElementById("message").textContent=user?
+"Logged in: "+(user.displayName||user.email):
+"Please sign in with Google.";
+});
+
+showApp();
+</script>
 </body>
 </html>
+
+HTML
