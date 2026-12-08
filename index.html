@@ -1,129 +1,230 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EARNTUBE INDIA</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial}
-header{padding:18px;background:#191919;border-bottom:2px solid red;display:flex;justify-content:space-between}
-.logo{color:#ffcc33;font-weight:bold}
-main{text-align:center;padding:25px 15px}
-h1{color:#ffcc33}
-button,select{padding:12px;margin:7px;border:0;border-radius:7px}
-.login{background:#e50914;color:white}
-.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
-.item{background:#222;padding:25px 8px;border-radius:10px}
-.hidden{display:none}
-#message{overflow-wrap:anywhere;color:#ffcc33}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#f5f5f5;
+  color:#171717;
+  padding-bottom:85px;
+}
+header{
+  background:#111;
+  color:white;
+  padding:17px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{font-size:20px;font-weight:900}
+.logo span{color:#ff3030}
+.lang{
+  background:#292929;color:white;
+  border:1px solid #555;border-radius:8px;
+  padding:8px;font-weight:bold;
+}
+.hero{
+  margin:16px;
+  padding:25px 20px;
+  border-radius:18px;
+  color:white;
+  background:linear-gradient(135deg,#c90000,#ff3939);
+}
+.hero small{opacity:.9;font-weight:bold}
+.hero h1{font-size:27px;margin:12px 0}
+.hero p{font-size:14px;line-height:1.5}
+.hero button{
+  margin-top:18px;background:white;color:#d00000;
+  border:0;padding:12px 20px;border-radius:9px;
+  font-weight:bold;font-size:14px;
+}
+.section{padding:8px 16px 18px}
+.section h2{font-size:19px;margin-bottom:13px}
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.tile{
+  background:white;border-radius:14px;
+  padding:18px 12px;text-align:center;
+  box-shadow:0 2px 9px #0000000b;
+  border:1px solid #eee;
+}
+.tile .emoji{font-size:27px}
+.tile h3{font-size:15px;margin-top:9px}
+.tile p{font-size:11px;color:#777;margin-top:5px}
+.video{
+  background:white;border-radius:14px;
+  padding:12px;margin-bottom:12px;
+  display:flex;gap:12px;align-items:center;
+}
+.thumb{
+  width:105px;height:70px;border-radius:9px;
+  background:linear-gradient(135deg,#222,#555);
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-size:25px;flex-shrink:0;
+}
+.video h3{font-size:14px}
+.video p{font-size:12px;color:#777;margin-top:6px}
+.notice{
+  margin:0 16px 18px;background:#fff;
+  border:1px solid #eee;padding:14px;
+  border-radius:12px;font-size:12px;color:#666;
+}
+nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#111;display:flex;justify-content:space-around;
+  padding:11px 2px 13px;z-index:10;
+}
+nav button{
+  background:none;border:0;color:#bbb;
+  font-size:11px;display:flex;flex-direction:column;
+  align-items:center;gap:5px;
+}
+nav button b{font-size:20px}
+nav button.active{color:#ff3737}
+.page{display:none}
+.page.active{display:block}
+.action{
+  background:#e60000;color:white;border:0;
+  padding:12px 18px;border-radius:9px;
+  font-weight:bold;margin-top:12px;
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">EARNTUBE INDIA</div>
-<select id="language">
-<option value="" selected disabled>Choose Language</option>
-<option value="en">English</option>
-<option value="hi">हिंदी</option>
-</select>
+  <div class="logo">EARN<span>TUBE</span> INDIA</div>
+  <button class="lang" id="langBtn" onclick="changeLang()">हिंदी</button>
 </header>
 
-<main>
-<section id="languagePrompt">
-<h1>Choose Your Language</h1>
-<p>Hindi or English चुनें</p>
-</section>
+<main id="home" class="page active">
 
-<section id="app" class="hidden">
-<h1 id="heading">WATCH • CREATE • EARN</h1>
-<p id="subtitle">Watch videos, create content and earn rewards.</p>
-<div class="menu">
-<div class="item" id="clips">🎬 Clips</div>
-<div class="item" id="videos">📺 Videos</div>
-<div class="item" id="upload">⬆️ Upload</div>
-<div class="item" id="wallet">💰 Wallet</div>
-<div class="item" id="profile">👤 Profile</div>
-<div class="item" id="posts">📝 Posts</div>
-</div>
-<p id="message">Please sign in with Google.</p>
-<button class="login" id="login">Continue with Google</button>
-<button id="logout" class="hidden">Logout</button>
-</section>
+  <section class="hero">
+    <small>WELCOME TO EARNTUBE INDIA</small>
+    <h1 id="welcome">WATCH • CREATE • EARN</h1>
+    <p id="tagline">Watch content, create videos and explore a new creator community.</p>
+    <button onclick="showPage('upload')" id="createBtn">＋ Create Post</button>
+  </section>
+
+  <section class="section">
+    <h2 id="explore">Explore EARNTUBE</h2>
+    <div class="grid">
+      <div class="tile" onclick="showPage('clips')">
+        <div class="emoji">🎬</div>
+        <h3 id="clipsText">Clips</h3>
+        <p>Short videos</p>
+      </div>
+      <div class="tile" onclick="showPage('videos')">
+        <div class="emoji">▶️</div>
+        <h3 id="videosText">Videos</h3>
+        <p>Watch videos</p>
+      </div>
+      <div class="tile" onclick="showPage('upload')">
+        <div class="emoji">⬆️</div>
+        <h3 id="uploadText">Upload</h3>
+        <p>Create content</p>
+      </div>
+      <div class="tile" onclick="showPage('wallet')">
+        <div class="emoji">👛</div>
+        <h3 id="walletText">Wallet</h3>
+        <p>Coins and history</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 id="latest">Latest Videos</h2>
+    <div class="video">
+      <div class="thumb">▶</div>
+      <div><h3>Welcome to EARNTUBE INDIA</h3>
+      <p>EARNTUBE INDIA • Preview</p></div>
+    </div>
+    <div class="video">
+      <div class="thumb">🎥</div>
+      <div><h3>Creator Community</h3>
+      <p>Discover and create • Preview</p></div>
+    </div>
+  </section>
+
+  <div class="notice" id="notice">
+    This is an early design preview. Login, uploads, wallet and rewards are not active yet.
+  </div>
 </main>
 
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<section id="clips" class="page section">
+  <h2>🎬 Clips</h2>
+  <p>Short video section — coming soon.</p>
+</section>
+
+<section id="videos" class="page section">
+  <h2>▶️ Videos</h2>
+  <p>Video section — coming soon.</p>
+</section>
+
+<section id="upload" class="page section">
+  <h2>⬆️ Upload Content</h2>
+  <p>Upload features will be added after backend setup.</p>
+</section>
+
+<section id="wallet" class="page section">
+  <h2>👛 My Wallet</h2>
+  <div class="tile">
+    <p>Demo Wallet</p>
+    <h2>0 Coins</h2>
+    <p>Wallet is not active yet.</p>
+  </div>
+</section>
+
+<section id="profile" class="page section">
+  <h2>👤 My Profile</h2>
+  <div class="tile">
+    <div class="emoji">👤</div>
+    <h3>Guest User</h3>
+    <p>Google Login will be connected later.</p>
+  </div>
+</section>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)"><b>⌂</b>Home</button>
+  <button onclick="showPage('clips',this)"><b>🎬</b>Clips</button>
+  <button onclick="showPage('videos',this)"><b>▶</b>Videos</button>
+  <button onclick="showPage('wallet',this)"><b>👛</b>Wallet</button>
+  <button onclick="showPage('profile',this)"><b>👤</b>Profile</button>
+</nav>
+
 <script>
-const firebaseConfig = {
-apiKey: "AIzaSyC730UgvO2I6XbTCi_bd1Je34BKnJoGsSk",
-authDomain: "earntube-india.firebaseapp.com",
-projectId: "earntube-india",
-storageBucket: "earntube-india.firebasestorage.app",
-messagingSenderId: "276096826228",
-appId: "1:276096826228:web:4b4cd111a86706803f4a21",
-measurementId: "G-CGY61K1MH6"
-};
-
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const provider=new firebase.auth.GoogleAuthProvider();
-const languageSelect=document.getElementById("language");
-let lang=localStorage.getItem("earntubeLanguage")||"";
-
-function showApp(){
-document.getElementById("languagePrompt").classList.toggle("hidden",!!lang);
-document.getElementById("app").classList.toggle("hidden",!lang);
-languageSelect.value=lang;
-if(lang) translate();
+function showPage(id,button){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  else document.querySelectorAll('nav button')[0].classList.toggle('active',id==='home');
+  window.scrollTo(0,0);
 }
 
-function translate(){
-const hi=lang==="hi";
-const words={
-heading:hi?"देखो • बनाओ • कमाओ":"WATCH • CREATE • EARN",
-subtitle:hi?"वीडियो देखो, कंटेंट बनाओ और रिवॉर्ड कमाओ।":"Watch videos, create content and earn rewards.",
-clips:hi?"🎬 क्लिप्स":"🎬 Clips",
-videos:hi?"📺 वीडियो":"📺 Videos",
-upload:hi?"⬆️ अपलोड":"⬆️ Upload",
-wallet:hi?"💰 वॉलेट":"💰 Wallet",
-profile:hi?"👤 प्रोफाइल":"👤 Profile",
-posts:hi?"📝 पोस्ट":"📝 Posts"
-};
-for(const id in words)document.getElementById(id).textContent=words[id];
-document.getElementById("login").textContent=hi?"Google से जारी रखें":"Continue with Google";
-document.getElementById("logout").textContent=hi?"लॉग आउट":"Logout";
+let hindi=false;
+function changeLang(){
+  hindi=!hindi;
+  document.getElementById('langBtn').textContent=hindi?'English':'हिंदी';
+  document.getElementById('welcome').textContent=hindi?'देखो • बनाओ • कमाओ':'WATCH • CREATE • EARN';
+  document.getElementById('tagline').textContent=hindi?'वीडियो देखें, बनाएँ और क्रिएटर समुदाय से जुड़ें।':'Watch content, create videos and explore a new creator community.';
+  document.getElementById('createBtn').textContent=hindi?'＋ पोस्ट बनाएँ':'＋ Create Post';
+  document.getElementById('explore').textContent=hindi?'EARNTUBE देखें':'Explore EARNTUBE';
+  document.getElementById('clipsText').textContent=hindi?'क्लिप्स':'Clips';
+  document.getElementById('videosText').textContent=hindi?'वीडियो':'Videos';
+  document.getElementById('uploadText').textContent=hindi?'अपलोड':'Upload';
+  document.getElementById('walletText').textContent=hindi?'वॉलेट':'Wallet';
+  document.getElementById('latest').textContent=hindi?'नए वीडियो':'Latest Videos';
+  document.getElementById('notice').textContent=hindi?'यह शुरुआती डिजाइन है। लॉगिन, अपलोड, वॉलेट और रिवॉर्ड अभी चालू नहीं हैं।':'This is an early design preview. Login, uploads, wallet and rewards are not active yet.';
 }
-
-languageSelect.addEventListener("change",()=>{
-lang=languageSelect.value;
-localStorage.setItem("earntubeLanguage",lang);
-showApp();
-});
-
-document.getElementById("login").onclick=async()=>{
-try{await auth.signInWithRedirect(provider)}
-catch(e){document.getElementById("message").textContent=e.message}
-};
-
-document.getElementById("logout").onclick=()=>auth.signOut();
-
-auth.getRedirectResult().catch(e=>{
-document.getElementById("message").textContent=e.message;
-});
-
-auth.onAuthStateChanged(user=>{
-document.getElementById("login").classList.toggle("hidden",!!user);
-document.getElementById("logout").classList.toggle("hidden",!user);
-document.getElementById("message").textContent=user?
-"Logged in: "+(user.displayName||user.email):
-"Please sign in with Google.";
-});
-
-showApp();
 </script>
+
 </body>
 </html>
-
-HTML
