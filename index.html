@@ -1,230 +1,294 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EARNTUBE INDIA</title>
-
+<title>EARNTUBE INDIA - Watch Create Earn</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#f5c45e;
+  --gold2:#b88627;
+  --bg:#080808;
+  --card:#171717;
+  --muted:#aaa;
+}
+*{box-sizing:border-box}
 body{
+  margin:0;background:var(--bg);color:#fff;
   font-family:Arial,sans-serif;
-  background:#f5f5f5;
-  color:#171717;
-  padding-bottom:85px;
 }
 header{
-  background:#111;
-  color:white;
-  padding:17px 16px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+  padding:19px 16px;background:#101010;
+  border-bottom:1px solid #79591e;
+  position:sticky;top:0;z-index:5;
 }
-.logo{font-size:20px;font-weight:900}
-.logo span{color:#ff3030}
-.lang{
-  background:#292929;color:white;
-  border:1px solid #555;border-radius:8px;
-  padding:8px;font-weight:bold;
+.brand{
+  font-size:21px;font-weight:900;letter-spacing:1px;
+  color:var(--gold);
 }
-.hero{
-  margin:16px;
-  padding:25px 20px;
-  border-radius:18px;
-  color:white;
-  background:linear-gradient(135deg,#c90000,#ff3939);
-}
-.hero small{opacity:.9;font-weight:bold}
-.hero h1{font-size:27px;margin:12px 0}
-.hero p{font-size:14px;line-height:1.5}
-.hero button{
-  margin-top:18px;background:white;color:#d00000;
-  border:0;padding:12px 20px;border-radius:9px;
-  font-weight:bold;font-size:14px;
-}
-.section{padding:8px 16px 18px}
-.section h2{font-size:19px;margin-bottom:13px}
-.grid{
-  display:grid;grid-template-columns:repeat(2,1fr);gap:12px
-}
-.tile{
-  background:white;border-radius:14px;
-  padding:18px 12px;text-align:center;
-  box-shadow:0 2px 9px #0000000b;
-  border:1px solid #eee;
-}
-.tile .emoji{font-size:27px}
-.tile h3{font-size:15px;margin-top:9px}
-.tile p{font-size:11px;color:#777;margin-top:5px}
-.video{
-  background:white;border-radius:14px;
-  padding:12px;margin-bottom:12px;
-  display:flex;gap:12px;align-items:center;
-}
-.thumb{
-  width:105px;height:70px;border-radius:9px;
-  background:linear-gradient(135deg,#222,#555);
-  display:flex;align-items:center;justify-content:center;
-  color:white;font-size:25px;flex-shrink:0;
-}
-.video h3{font-size:14px}
-.video p{font-size:12px;color:#777;margin-top:6px}
-.notice{
-  margin:0 16px 18px;background:#fff;
-  border:1px solid #eee;padding:14px;
-  border-radius:12px;font-size:12px;color:#666;
-}
+.tagline{font-size:11px;color:#ddd;margin-top:5px}
 nav{
-  position:fixed;bottom:0;left:0;right:0;
-  background:#111;display:flex;justify-content:space-around;
-  padding:11px 2px 13px;z-index:10;
+  display:flex;overflow-x:auto;gap:9px;padding:12px;
+  background:#111;position:sticky;top:67px;z-index:4;
 }
 nav button{
-  background:none;border:0;color:#bbb;
-  font-size:11px;display:flex;flex-direction:column;
-  align-items:center;gap:5px;
+  white-space:nowrap;background:#222;color:#fff;
+  border:1px solid #66501e;border-radius:20px;
+  padding:10px 14px;
 }
-nav button b{font-size:20px}
-nav button.active{color:#ff3737}
-.page{display:none}
-.page.active{display:block}
-.action{
-  background:#e60000;color:white;border:0;
-  padding:12px 18px;border-radius:9px;
-  font-weight:bold;margin-top:12px;
+nav button.active{background:var(--gold);color:#111;font-weight:bold}
+main{padding:16px;max-width:650px;margin:auto}
+.hero{
+  padding:25px 18px;border:1px solid #70531f;
+  border-radius:16px;
+  background:linear-gradient(140deg,#29200e,#101010 65%);
+  margin:10px 0 20px;
 }
+.hero h1{color:var(--gold);font-size:27px;margin:0 0 9px}
+.hero p{color:#ddd;line-height:1.5}
+.section{display:none}
+.section.active{display:block}
+.card{
+  background:var(--card);border:1px solid #393020;
+  padding:17px;border-radius:14px;margin:13px 0;
+}
+h2{color:var(--gold);font-size:21px}
+h3{margin:5px 0 8px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.gold-btn{
+  background:linear-gradient(110deg,#f5d17b,#b88627);
+  color:#17120a;border:0;border-radius:10px;
+  padding:13px 17px;font-weight:bold;font-size:15px;
+  cursor:pointer;
+}
+.choice{
+  width:100%;text-align:left;background:#202020;
+  color:white;border:1px solid #73551f;
+  border-radius:12px;padding:16px;margin:7px 0;
+  cursor:pointer;
+}
+.choice strong{color:var(--gold);font-size:17px}
+input,textarea,select{
+  width:100%;padding:13px;margin:7px 0 15px;
+  border-radius:9px;border:1px solid #66501e;
+  background:#090909;color:white;font-size:15px;
+}
+label{color:#e9c56d;font-size:14px}
+textarea{min-height:90px;resize:vertical}
+.preview{
+  width:100%;max-height:260px;object-fit:contain;
+  border-radius:10px;display:none;margin:10px 0;
+}
+.status{color:#f5c45e;font-size:13px;margin-top:12px}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">EARN<span>TUBE</span> INDIA</div>
-  <button class="lang" id="langBtn" onclick="changeLang()">हिंदी</button>
+  <div class="brand">👑 EARNTUBE INDIA</div>
+  <div class="tagline">WATCH • CREATE • EARN</div>
 </header>
 
-<main id="home" class="page active">
-
-  <section class="hero">
-    <small>WELCOME TO EARNTUBE INDIA</small>
-    <h1 id="welcome">WATCH • CREATE • EARN</h1>
-    <p id="tagline">Watch content, create videos and explore a new creator community.</p>
-    <button onclick="showPage('upload')" id="createBtn">＋ Create Post</button>
-  </section>
-
-  <section class="section">
-    <h2 id="explore">Explore EARNTUBE</h2>
-    <div class="grid">
-      <div class="tile" onclick="showPage('clips')">
-        <div class="emoji">🎬</div>
-        <h3 id="clipsText">Clips</h3>
-        <p>Short videos</p>
-      </div>
-      <div class="tile" onclick="showPage('videos')">
-        <div class="emoji">▶️</div>
-        <h3 id="videosText">Videos</h3>
-        <p>Watch videos</p>
-      </div>
-      <div class="tile" onclick="showPage('upload')">
-        <div class="emoji">⬆️</div>
-        <h3 id="uploadText">Upload</h3>
-        <p>Create content</p>
-      </div>
-      <div class="tile" onclick="showPage('wallet')">
-        <div class="emoji">👛</div>
-        <h3 id="walletText">Wallet</h3>
-        <p>Coins and history</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 id="latest">Latest Videos</h2>
-    <div class="video">
-      <div class="thumb">▶</div>
-      <div><h3>Welcome to EARNTUBE INDIA</h3>
-      <p>EARNTUBE INDIA • Preview</p></div>
-    </div>
-    <div class="video">
-      <div class="thumb">🎥</div>
-      <div><h3>Creator Community</h3>
-      <p>Discover and create • Preview</p></div>
-    </div>
-  </section>
-
-  <div class="notice" id="notice">
-    This is an early design preview. Login, uploads, wallet and rewards are not active yet.
-  </div>
-</main>
-
-<section id="clips" class="page section">
-  <h2>🎬 Clips</h2>
-  <p>Short video section — coming soon.</p>
-</section>
-
-<section id="videos" class="page section">
-  <h2>▶️ Videos</h2>
-  <p>Video section — coming soon.</p>
-</section>
-
-<section id="upload" class="page section">
-  <h2>⬆️ Upload Content</h2>
-  <p>Upload features will be added after backend setup.</p>
-</section>
-
-<section id="wallet" class="page section">
-  <h2>👛 My Wallet</h2>
-  <div class="tile">
-    <p>Demo Wallet</p>
-    <h2>0 Coins</h2>
-    <p>Wallet is not active yet.</p>
-  </div>
-</section>
-
-<section id="profile" class="page section">
-  <h2>👤 My Profile</h2>
-  <div class="tile">
-    <div class="emoji">👤</div>
-    <h3>Guest User</h3>
-    <p>Google Login will be connected later.</p>
-  </div>
-</section>
-
 <nav>
-  <button class="active" onclick="showPage('home',this)"><b>⌂</b>Home</button>
-  <button onclick="showPage('clips',this)"><b>🎬</b>Clips</button>
-  <button onclick="showPage('videos',this)"><b>▶</b>Videos</button>
-  <button onclick="showPage('wallet',this)"><b>👛</b>Wallet</button>
-  <button onclick="showPage('profile',this)"><b>👤</b>Profile</button>
+  <button class="active" onclick="showPage('home',this)">Home</button>
+  <button onclick="showPage('clips',this)">Clips</button>
+  <button onclick="showPage('videos',this)">Long Video</button>
+  <button onclick="showPage('upload',this)">＋ Upload</button>
+  <button onclick="showPage('wallet',this)">Wallet</button>
+  <button onclick="showPage('profile',this)">Profile</button>
 </nav>
 
+<main>
+<section id="home" class="section active">
+  <div class="hero">
+    <h1>WELCOME TO EARNTUBE</h1>
+    <p>Watch videos, create content and explore a new creator community.</p>
+    <button class="gold-btn" onclick="showPage('upload',document.querySelectorAll('nav button')[3])">START CREATING</button>
+  </div>
+  <div class="card">
+    <h2>Explore EARNTUBE</h2>
+    <p class="muted">Your Clips, Long Videos and Photo Posts will be available here after the backend is connected.</p>
+  </div>
+</section>
+
+<section id="clips" class="section">
+  <h2>🎬 Clips</h2>
+  <div class="card">
+    <p class="muted">Short YouTube videos between 3 and 30 seconds.</p>
+    <p>Content will appear here after backend setup.</p>
+  </div>
+</section>
+
+<section id="videos" class="section">
+  <h2>▶ Long Videos</h2>
+  <div class="card">
+    <p class="muted">YouTube videos between 30 seconds and 2 minutes.</p>
+    <p>Content will appear here after backend setup.</p>
+  </div>
+</section>
+
+<section id="upload" class="section">
+  <h2>＋ Create a Post</h2>
+  <p class="muted">Choose what you want to upload.</p>
+
+  <div id="choices">
+    <button class="choice" onclick="chooseType('clips')">
+      <strong>🎬 CLIPS</strong>
+      <div class="muted">YouTube link • 3 to 30 seconds</div>
+    </button>
+    <button class="choice" onclick="chooseType('long')">
+      <strong>▶ LONG VIDEO</strong>
+      <div class="muted">YouTube link • 30 seconds to 2 minutes</div>
+    </button>
+    <button class="choice" onclick="chooseType('photo')">
+      <strong>📷 PHOTO POST</strong>
+      <div class="muted">One photo per post</div>
+    </button>
+  </div>
+
+  <form id="uploadForm" style="display:none" onsubmit="submitPost(event)">
+    <div class="card">
+      <h3 id="selectedType" style="color:var(--gold)"></h3>
+      <label>Title</label>
+      <input id="title" maxlength="100" placeholder="Enter post title" required>
+
+      <label>Description</label>
+      <textarea id="description" maxlength="1000" placeholder="Write a description"></textarea>
+
+      <label>Category</label>
+      <select id="category" required>
+        <option value="">Select Category</option>
+        <option>Education</option>
+        <option>Entertainment</option>
+        <option>Gaming</option>
+        <option>Technology</option>
+        <option>Comedy</option>
+        <option>Music</option>
+        <option>News</option>
+        <option>Sports</option>
+        <option>Vlog</option>
+        <option>Other</option>
+      </select>
+
+      <div id="youtubeField" style="display:none">
+        <label>YouTube Video Link</label>
+        <input id="youtubeLink" type="url" placeholder="https://www.youtube.com/watch?v=...">
+        <p class="muted">Only a YouTube link is accepted. Make sure you have permission to share the content.</p>
+      </div>
+
+      <div id="photoField" style="display:none">
+        <label>Select One Photo</label>
+        <input id="photoFile" type="file" accept="image/*">
+        <img id="photoPreview" class="preview" alt="Photo preview">
+        <p class="muted">Preview only: this photo is not uploaded to a server yet.</p>
+      </div>
+
+      <button class="gold-btn" type="submit">SUBMIT POST</button>
+      <button type="button" class="gold-btn" style="background:#333;color:white;margin-left:5px" onclick="resetUpload()">BACK</button>
+      <div id="uploadStatus" class="status"></div>
+    </div>
+  </form>
+</section>
+
+<section id="wallet" class="section">
+  <h2>👛 My Wallet</h2>
+  <div class="card">
+    <h3>0 Coins</h3>
+    <p class="muted">Wallet and rewards will be connected after secure backend setup.</p>
+    <p>Conversion plan: 25 Coins = ₹1</p>
+  </div>
+</section>
+
+<section id="profile" class="section">
+  <h2>👤 My Profile</h2>
+  <div class="card">
+    <p>Welcome to EARNTUBE INDIA.</p>
+    <p class="muted">Account login and profile settings are not connected yet.</p>
+  </div>
+</section>
+</main>
+
+<footer>EARNTUBE INDIA • WATCH CREATE EARN</footer>
+
 <script>
-function showPage(id,button){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+let currentType = "";
+
+function showPage(page,button){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(page).classList.add('active');
   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
   if(button) button.classList.add('active');
-  else document.querySelectorAll('nav button')[0].classList.toggle('active',id==='home');
-  window.scrollTo(0,0);
 }
 
-let hindi=false;
-function changeLang(){
-  hindi=!hindi;
-  document.getElementById('langBtn').textContent=hindi?'English':'हिंदी';
-  document.getElementById('welcome').textContent=hindi?'देखो • बनाओ • कमाओ':'WATCH • CREATE • EARN';
-  document.getElementById('tagline').textContent=hindi?'वीडियो देखें, बनाएँ और क्रिएटर समुदाय से जुड़ें।':'Watch content, create videos and explore a new creator community.';
-  document.getElementById('createBtn').textContent=hindi?'＋ पोस्ट बनाएँ':'＋ Create Post';
-  document.getElementById('explore').textContent=hindi?'EARNTUBE देखें':'Explore EARNTUBE';
-  document.getElementById('clipsText').textContent=hindi?'क्लिप्स':'Clips';
-  document.getElementById('videosText').textContent=hindi?'वीडियो':'Videos';
-  document.getElementById('uploadText').textContent=hindi?'अपलोड':'Upload';
-  document.getElementById('walletText').textContent=hindi?'वॉलेट':'Wallet';
-  document.getElementById('latest').textContent=hindi?'नए वीडियो':'Latest Videos';
-  document.getElementById('notice').textContent=hindi?'यह शुरुआती डिजाइन है। लॉगिन, अपलोड, वॉलेट और रिवॉर्ड अभी चालू नहीं हैं।':'This is an early design preview. Login, uploads, wallet and rewards are not active yet.';
+function chooseType(type){
+  currentType = type;
+  document.getElementById('choices').style.display = 'none';
+  document.getElementById('uploadForm').style.display = 'block';
+
+  const youtube = document.getElementById('youtubeField');
+  const photo = document.getElementById('photoField');
+  const link = document.getElementById('youtubeLink');
+  const file = document.getElementById('photoFile');
+
+  youtube.style.display = type === 'photo' ? 'none' : 'block';
+  photo.style.display = type === 'photo' ? 'block' : 'none';
+  link.required = type !== 'photo';
+  file.required = type === 'photo';
+
+  document.getElementById('selectedType').textContent =
+    type === 'clips' ? '🎬 Upload Clips' :
+    type === 'long' ? '▶ Upload Long Video' : '📷 Create Photo Post';
+
+  document.getElementById('uploadStatus').textContent = '';
+}
+
+document.getElementById('photoFile').addEventListener('change',function(){
+  const preview = document.getElementById('photoPreview');
+  if(this.files && this.files[0]){
+    if(!this.files[0].type.startsWith('image/')){
+      this.value = '';
+      preview.style.display = 'none';
+      return;
+    }
+    preview.src = URL.createObjectURL(this.files[0]);
+    preview.style.display = 'block';
+  }else{
+    preview.style.display = 'none';
+  }
+});
+
+function submitPost(event){
+  event.preventDefault();
+
+  const link = document.getElementById('youtubeLink').value.trim();
+  if(currentType !== 'photo'){
+    try{
+      const url = new URL(link);
+      const host = url.hostname.replace(/^www\./,'');
+      if(!['youtube.com','m.youtube.com','youtu.be'].includes(host)){
+        alert('Please enter a valid YouTube link.');
+        return;
+      }
+    }catch(e){
+      alert('Please enter a valid YouTube link.');
+      return;
+    }
+  }
+
+  document.getElementById('uploadStatus').textContent =
+    'Form check complete. Online publishing is not connected yet. Your post has NOT been saved.';
+}
+
+function resetUpload(){
+  document.getElementById('uploadForm').reset();
+  document.getElementById('uploadForm').style.display = 'none';
+  document.getElementById('choices').style.display = 'block';
+  document.getElementById('photoPreview').style.display = 'none';
+  document.getElementById('uploadStatus').textContent = '';
+  currentType = '';
 }
 </script>
-
 </body>
 </html>
