@@ -3,153 +3,170 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EARNTUBE INDIA - Watch Create Earn</title>
-<style>
-:root{--gold:#f5c45e;--bg:#080808;--card:#171717}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
-header{padding:19px 16px;background:#101010;border-bottom:1px solid #79591e;position:sticky;top:0;z-index:5}
-.brand{font-size:21px;font-weight:900;letter-spacing:1px;color:var(--gold)}
-.tagline{font-size:11px;margin-top:5px}
-nav{display:flex;overflow-x:auto;gap:9px;padding:12px;background:#111;position:sticky;top:67px;z-index:4}
-nav button{white-space:nowrap;background:#222;color:white;border:1px solid #66501e;border-radius:20px;padding:10px 14px}
-nav button.active{background:var(--gold);color:#111;font-weight:bold}
-main{padding:16px;max-width:650px;margin:auto}
-.section{display:none}
-.section.active{display:block}
-.hero,.card{background:var(--card);border:1px solid #59451e;border-radius:14px;padding:18px;margin:13px 0}
-.hero{background:linear-gradient(140deg,#29200e,#101010 65%)}
-h1,h2{color:var(--gold)}
-.muted{color:#aaa;font-size:13px;line-height:1.5}
-.gold-btn{background:linear-gradient(110deg,#f5d17b,#b88627);color:#17120a;border:0;border-radius:10px;padding:13px 17px;font-weight:bold;font-size:15px;cursor:pointer}
-.dark-btn{background:#292929;color:white;border:1px solid #66501e;border-radius:9px;padding:11px 15px;cursor:pointer}
-.choice{width:100%;text-align:left;background:#202020;color:white;border:1px solid #73551f;border-radius:12px;padding:16px;margin:7px 0;cursor:pointer}
-.choice strong{color:var(--gold);font-size:17px}
-input,textarea,select{width:100%;padding:13px;margin:7px 0 15px;border-radius:9px;border:1px solid #66501e;background:#090909;color:white;font-size:15px}
-label{color:#e9c56d;font-size:14px}
-textarea{min-height:90px}
-.profile-photo{width:90px;height:90px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
-.profile-name{font-size:21px;color:var(--gold);font-weight:bold;margin-top:10px}
-.profile-info{overflow-wrap:anywhere;font-size:13px;color:#ddd;margin:10px 0}
-.status{color:var(--gold);font-size:13px;margin-top:12px}
-.preview{width:100%;max-height:260px;object-fit:contain;border-radius:10px;display:none;margin:10px 0}
-footer{text-align:center;padding:25px;color:#888;font-size:12px}
-</style>
-</head>
-<body>
-
-<header>
- <div class="brand">👑 EARNTUBE INDIA</div>
- <div class="tagline">WATCH • CREATE • EARN</div>
-</header>
-
-<nav>
- <button class="active" onclick="showPage('home',this)">Home</button>
- <button onclick="showPage('clips',this)">Clips</button>
- <button onclick="showPage('videos',this)">Long Video</button>
- <button onclick="showPage('upload',this)">＋ Upload</button>
- <button onclick="showPage('wallet',this)">Wallet</button>
- <button onclick="showPage('profile',this)">Profile</button>
-</nav>
-
-<main>
-<section id="home" class="section active">
- <div class="hero">
-  <h1>WELCOME TO EARNTUBE</h1>
-  <p>WATCH • CREATE • EARN</p>
-  <p class="muted">Watch videos, create content and explore our creator community.</p>
-  <button class="gold-btn" onclick="openPage('upload')">START CREATING</button>
- </div>
- <div class="card">
-  <h2>Explore EARNTUBE</h2>
-  <p class="muted">Your content feed will appear here after publishing is connected.</p>
- </div>
-</section>
-
-<section id="clips" class="section">
- <h2>🎬 Clips</h2>
- <div class="card">YouTube Clips between 3 and 30 seconds.</div>
-</section>
-
-<section id="videos" class="section">
- <h2>▶ Long Videos</h2>
- <div class="card">YouTube videos between 30 seconds and 2 minutes.</div>
-</section>
-
-<section id="upload" class="section">
- <h2>＋ Create a Post</h2>
- <p class="muted">Choose what you want to upload.</p>
- <div id="choices">
-  <button class="choice" onclick="chooseType('clips')"><strong>🎬 CLIPS</strong><div class="muted">YouTube link • 3 to 30 seconds</div></button>
-  <button class="choice" onclick="chooseType('long')"><strong>▶ LONG VIDEO</strong><div class="muted">YouTube link • 30 seconds to 2 minutes</div></button>
-  <button class="choice" onclick="chooseType('photo')"><strong>📷 PHOTO POST</strong><div class="muted">One photo per post</div></button>
- </div>
- <form id="uploadForm" style="display:none" onsubmit="submitPost(event)">
-  <div class="card">
-   <h3 id="selectedType" style="color:var(--gold)"></h3>
-   <label>Title</label>
-   <input id="title" maxlength="100" placeholder="Enter post title" required>
-   <label>Description</label>
-   <textarea id="description" maxlength="1000" placeholder="Write a description"></textarea>
-   <label>Category</label>
-   <select id="category" required>
-    <option value="">Select Category</option>
-    <option>Education</option><option>Entertainment</option><option>Gaming</option>
-    <option>Technology</option><option>Comedy</option><option>Music</option>
-    <option>News</option><option>Sports</option><option>Vlog</option><option>Other</option>
-   </select>
-   <div id="youtubeField" style="display:none">
-    <label>YouTube Video Link</label>
-    <input id="youtubeLink" type="url" placeholder="https://www.youtube.com/watch?v=...">
-   </div>
-   <div id="photoField" style="display:none">
-    <label>Select One Photo</label>
-    <input id="photoFile" type="file" accept="image/*">
-    <img id="photoPreview" class="preview" alt="Photo preview">
-    <p class="muted">Preview only. Photo publishing is not connected yet.</p>
-   </div>
-   <button class="gold-btn" type="submit">SUBMIT POST</button>
-   <button class="dark-btn" type="button" onclick="resetUpload()">BACK</button>
-   <div id="uploadStatus" class="status"></div>
-  </div>
- </form>
-</section>
-
-<section id="wallet" class="section">
- <h2>👛 My Wallet</h2>
- <div class="card">
-  <h3>0 Coins</h3>
-  <p class="muted">Wallet and rewards will be connected after secure backend setup.</p>
-  <p>Conversion plan: 25 Coins = ₹1</p>
- </div>
-</section>
-
-<section id="profile" class="section">
- <h2>👤 My Profile</h2>
- <div class="card" id="loggedOut">
-  <p>Welcome to EARNTUBE INDIA.</p>
-  <p class="muted">Sign in with Google to see your profile.</p>
-  <button class="gold-btn" onclick="googleLogin()">CONTINUE WITH GOOGLE</button>
-  <div id="loginStatus" class="status"></div>
- </div>
- <div class="card" id="loggedIn" style="display:none">
-  <img id="userPhoto" class="profile-photo" alt="Profile photo">
-  <div id="userName" class="profile-name"></div>
-  <div class="profile-info">Email: <span id="userEmail"></span></div>
-  <div class="profile-info">User ID: <span id="userUID"></span></div>
-  <p class="muted">Google Account Connected ✓</p>
-  <button class="dark-btn" onclick="logout()">LOG OUT</button>
-  <div id="profileStatus" class="status"></div>
- </div>
-</section>
-</main>
-
-<footer>EARNTUBE INDIA • WATCH CREATE EARN</footer>
+<title>EARNTUBE INDIA</title>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#f5d77b;font-family:Arial,sans-serif}
+header{padding:20px 12px;text-align:center;background:#111;border-bottom:1px solid #b58b32}
+.logo{font-size:25px;font-weight:bold;color:#f8d879}
+.tag{font-size:11px;letter-spacing:3px;color:#ddd;margin-top:7px}
+nav{display:flex;overflow-x:auto;background:#171717;padding:10px;gap:8px}
+nav button{background:#292929;color:#f5d77b;border:1px solid #80621e;padding:10px 14px;border-radius:20px;white-space:nowrap}
+main{padding:15px;max-width:650px;margin:auto}
+.panel{background:#151515;border:1px solid #80621e;border-radius:13px;padding:17px;margin:15px 0}
+h2{color:#f5d77b;font-size:20px}
+input,textarea,select{width:100%;padding:12px;margin:8px 0;background:#242424;color:white;border:1px solid #80621e;border-radius:7px}
+textarea{min-height:85px}
+.gold{background:linear-gradient(120deg,#9b7020,#f8df8a,#a77b26);color:#111;border:0;padding:12px 18px;border-radius:8px;font-weight:bold;width:100%;margin:7px 0}
+.secondary{background:#292929;color:#f5d77b;border:1px solid #80621e;padding:11px;border-radius:8px;width:100%;margin:5px 0}
+.small{font-size:12px;color:#aaa;line-height:1.6}
+.status{font-size:13px;color:#f5d77b;min-height:20px}
+.hidden{display:none!important}
+.post{background:#202020;padding:13px;border-radius:9px;margin:12px 0}
+.post img{width:100%;border-radius:8px}
+footer{text-align:center;padding:25px;color:#999;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">👑 EARNTUBE INDIA</div>
+ <div class="tag">WATCH • CREATE • EARN</div>
+</header>
+
+<nav>
+ <button onclick="showPage('home')">Home</button>
+ <button onclick="showPage('clips')">Clips</button>
+ <button onclick="showPage('long')">Long Video</button>
+ <button onclick="showPage('upload')">Upload</button>
+ <button onclick="showPage('wallet')">Wallet</button>
+ <button onclick="showPage('profile')">Profile</button>
+</nav>
+
+<main>
+
+<section id="authPage" class="panel">
+ <h2>👑 Welcome to EARNTUBE INDIA</h2>
+ <p class="small">Create your account or login to continue.</p>
+
+ <div id="registerBox">
+  <h3>Create Account</h3>
+  <input id="regName" placeholder="Your Name">
+  <input id="regEmail" type="email" placeholder="Email Address">
+  <input id="regPassword" type="password" placeholder="Create Password">
+  <button class="gold" onclick="register()">REGISTER</button>
+ </div>
+
+ <hr style="border-color:#55421c;margin:20px 0">
+
+ <div id="loginBox">
+  <h3>Login</h3>
+  <input id="loginEmail" type="email" placeholder="Email Address">
+  <input id="loginPassword" type="password" placeholder="Password">
+  <button class="gold" onclick="login()">LOGIN</button>
+  <button class="secondary" onclick="resetPassword()">Forgot Password?</button>
+ </div>
+
+ <p id="authStatus" class="status"></p>
+ <p class="small">Email/Password login only. Google Login is not used.</p>
+</section>
+
+<section id="home" class="page hidden">
+ <div class="panel">
+  <h2>🏠 Home Feed</h2>
+  <p>Welcome to EARNTUBE INDIA!</p>
+  <p class="small">Public posts and live feed will appear here after the backend is connected.</p>
+  <div id="feed">
+   <div class="post">👑 <b>EARNTUBE INDIA</b><p class="small">WATCH • CREATE • EARN</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="clips" class="page hidden">
+ <div class="panel">
+  <h2>🎬 Clips</h2>
+  <p class="small">Short YouTube videos. Allowed duration: 3–30 seconds.</p>
+  <p>Clips feed will appear here.</p>
+ </div>
+</section>
+
+<section id="long" class="page hidden">
+ <div class="panel">
+  <h2>▶ Long Video</h2>
+  <p class="small">YouTube links only. Allowed duration: 30 seconds–2 minutes.</p>
+  <p>Long videos will appear here.</p>
+ </div>
+</section>
+
+<section id="upload" class="page hidden">
+ <div class="panel">
+  <h2>⬆ Create a Post</h2>
+  <label>Choose Post Type</label>
+  <select id="postType" onchange="changeUploadType()">
+   <option value="">Select Type</option>
+   <option value="clip">Clips (3–30 seconds)</option>
+   <option value="long">Long Video (30–120 seconds)</option>
+   <option value="photo">Photo Post (1 photo)</option>
+  </select>
+
+  <div id="videoFields" class="hidden">
+   <input id="videoLink" type="url" placeholder="YouTube video link">
+   <input id="videoDuration" type="number" min="1" placeholder="Video duration in seconds">
+  </div>
+
+  <div id="photoFields" class="hidden">
+   <input id="photoFile" type="file" accept="image/*" onchange="previewPhoto()">
+   <img id="photoPreview" class="hidden" style="width:100%;border-radius:8px">
+  </div>
+
+  <input id="postTitle" placeholder="Post Title">
+  <textarea id="postDescription" placeholder="Description"></textarea>
+  <select id="postCategory">
+   <option value="">Select Category</option>
+   <option>Entertainment</option>
+   <option>Education</option>
+   <option>Technology</option>
+   <option>Gaming</option>
+   <option>News</option>
+   <option>Other</option>
+  </select>
+
+  <button class="gold" onclick="submitPost()">SUBMIT POST</button>
+  <p id="uploadStatus" class="status"></p>
+  <p class="small">Prototype only: posts are not uploaded or published online yet. Photo preview stays on this device.</p>
+ </div>
+</section>
+
+<section id="wallet" class="page hidden">
+ <div class="panel">
+  <h2>💰 My Wallet</h2>
+  <h1>0 Coins</h1>
+  <p>25 Coins = ₹1</p>
+  <p class="small">Your earning history will appear here after a secure wallet backend is connected.</p>
+  <p class="small">No real money or withdrawals are enabled in this demo.</p>
+ </div>
+</section>
+
+<section id="profile" class="page hidden">
+ <div class="panel">
+  <h2>👤 My Profile</h2>
+  <p id="profileName">Welcome to EARNTUBE INDIA.</p>
+  <p id="profileEmail" class="small"></p>
+  <button class="secondary" onclick="logout()">LOGOUT</button>
+ </div>
+</section>
+
+</main>
+
+<footer>© EARNTUBE INDIA • WATCH • CREATE • EARN</footer>
+
 <script>
+// Firebase project configuration
 const firebaseConfig = {
  apiKey: "AIzaSyC730UgvO2I6XbTCi_bd1Je34BKnJoGsSk",
  authDomain: "earntube-india.firebaseapp.com",
@@ -162,103 +179,166 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
-const provider = new firebase.auth.GoogleAuthProvider();
 
-function showPage(page,button){
- document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
- document.getElementById(page).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(button) button.classList.add('active');
-}
-function openPage(page){
- const buttons=[...document.querySelectorAll('nav button')];
- const index={home:0,clips:1,videos:2,upload:3,wallet:4,profile:5}[page];
- showPage(page,buttons[index]);
+function status(message){
+ document.getElementById("authStatus").textContent = message;
 }
 
-function googleLogin(){
- document.getElementById('loginStatus').textContent='Opening Google Login...';
- auth.signInWithRedirect(provider).catch(error=>{
-  document.getElementById('loginStatus').textContent='Login error: '+error.message;
- });
-}
+function register(){
+ const name = document.getElementById("regName").value.trim();
+ const email = document.getElementById("regEmail").value.trim();
+ const password = document.getElementById("regPassword").value;
 
-auth.getRedirectResult().catch(error=>{
- const status=document.getElementById('loginStatus');
- if(status) status.textContent='Login error: '+error.message;
-});
-
-auth.onAuthStateChanged(user=>{
- const loggedOut=document.getElementById('loggedOut');
- const loggedIn=document.getElementById('loggedIn');
- if(user){
-  loggedOut.style.display='none';
-  loggedIn.style.display='block';
-  document.getElementById('userName').textContent=user.displayName || 'EARNTUBE User';
-  document.getElementById('userEmail').textContent=user.email || 'Not available';
-  document.getElementById('userUID').textContent=user.uid;
-  const photo=document.getElementById('userPhoto');
-  if(user.photoURL){
-   photo.src=user.photoURL;
-   photo.style.display='inline-block';
-  }else{
-   photo.style.display='none';
-  }
- }else{
-  loggedOut.style.display='block';
-  loggedIn.style.display='none';
+ if(!name || !email || !password){
+  status("Please fill all registration fields.");
+  return;
  }
-});
+ if(password.length < 6){
+  status("Password must be at least 6 characters.");
+  return;
+ }
+
+ status("Creating your account...");
+
+ auth.createUserWithEmailAndPassword(email,password)
+ .then(result => result.user.updateProfile({displayName:name}))
+ .then(() => status("Account created successfully!"))
+ .catch(error => status(error.message));
+}
+
+function login(){
+ const email = document.getElementById("loginEmail").value.trim();
+ const password = document.getElementById("loginPassword").value;
+
+ if(!email || !password){
+  status("Enter your email and password.");
+  return;
+ }
+
+ status("Logging in...");
+
+ auth.signInWithEmailAndPassword(email,password)
+ .then(() => status("Login successful!"))
+ .catch(error => status(error.message));
+}
+
+function resetPassword(){
+ const email = document.getElementById("loginEmail").value.trim();
+ if(!email){
+  status("Enter your email address first.");
+  return;
+ }
+ auth.sendPasswordResetEmail(email)
+ .then(() => status("Password reset email sent."))
+ .catch(error => status(error.message));
+}
 
 function logout(){
- auth.signOut().then(()=>{
-  document.getElementById('profileStatus').textContent='You have logged out.';
- }).catch(error=>{
-  document.getElementById('profileStatus').textContent=error.message;
+ auth.signOut().then(() => {
+  showPage("home");
  });
 }
 
-let currentType='';
-function chooseType(type){
- currentType=type;
- document.getElementById('choices').style.display='none';
- document.getElementById('uploadForm').style.display='block';
- document.getElementById('youtubeField').style.display=type==='photo'?'none':'block';
- document.getElementById('photoField').style.display=type==='photo'?'block':'none';
- document.getElementById('youtubeLink').required=type!=='photo';
- document.getElementById('photoFile').required=type==='photo';
- document.getElementById('selectedType').textContent=
-  type==='clips'?'🎬 Upload Clips':type==='long'?'▶ Upload Long Video':'📷 Create Photo Post';
-}
-document.getElementById('photoFile').addEventListener('change',function(){
- const preview=document.getElementById('photoPreview');
- if(this.files && this.files[0]){
-  if(!this.files[0].type.startsWith('image/')){this.value='';return;}
-  preview.src=URL.createObjectURL(this.files[0]);
-  preview.style.display='block';
- }else{preview.style.display='none';}
-});
-function submitPost(event){
- event.preventDefault();
- if(currentType!=='photo'){
-  try{
-   const url=new URL(document.getElementById('youtubeLink').value.trim());
-   const host=url.hostname.replace(/^www\./,'');
-   if(!['youtube.com','m.youtube.com','youtu.be'].includes(host)){
-    alert('Please enter a valid YouTube link.');return;
-   }
-  }catch(e){alert('Please enter a valid YouTube link.');return;}
+auth.onAuthStateChanged(user => {
+ const authPage = document.getElementById("authPage");
+
+ if(user){
+  authPage.classList.add("hidden");
+  document.querySelectorAll("nav button").forEach(button => button.disabled = false);
+  document.getElementById("profileName").textContent =
+   "Welcome, " + (user.displayName || "User") + "!";
+  document.getElementById("profileEmail").textContent = user.email || "";
+ }else{
+  authPage.classList.remove("hidden");
+  document.getElementById("profileName").textContent =
+   "Welcome to EARNTUBE INDIA.";
+  document.getElementById("profileEmail").textContent = "";
  }
- document.getElementById('uploadStatus').textContent=
- 'Form check complete. Post is NOT published or saved online yet.';
+});
+
+function showPage(page){
+ const user = auth.currentUser;
+ if(page !== "home" && !user){
+  status("Please login or register first.");
+  document.getElementById("authPage").scrollIntoView();
+  return;
+ }
+ document.querySelectorAll(".page").forEach(section =>
+  section.classList.add("hidden")
+ );
+ document.getElementById("authPage").classList.add("hidden");
+ document.getElementById(page).classList.remove("hidden");
 }
-function resetUpload(){
- document.getElementById('uploadForm').reset();
- document.getElementById('uploadForm').style.display='none';
- document.getElementById('choices').style.display='block';
- document.getElementById('photoPreview').style.display='none';
- currentType='';
+
+function changeUploadType(){
+ const type = document.getElementById("postType").value;
+ document.getElementById("videoFields").classList.toggle(
+  "hidden", type !== "clip" && type !== "long"
+ );
+ document.getElementById("photoFields").classList.toggle(
+  "hidden", type !== "photo"
+ );
+}
+
+function previewPhoto(){
+ const file = document.getElementById("photoFile").files[0];
+ const preview = document.getElementById("photoPreview");
+ if(file){
+  preview.src = URL.createObjectURL(file);
+  preview.classList.remove("hidden");
+ }
+}
+
+function submitPost(){
+ if(!auth.currentUser){
+  document.getElementById("uploadStatus").textContent = "Please login first.";
+  return;
+ }
+
+ const type = document.getElementById("postType").value;
+ const title = document.getElementById("postTitle").value.trim();
+ const description = document.getElementById("postDescription").value.trim();
+ const category = document.getElementById("postCategory").value;
+
+ if(!type || !title || !description || !category){
+  document.getElementById("uploadStatus").textContent =
+   "Please complete all fields.";
+  return;
+ }
+
+ if(type === "clip" || type === "long"){
+  const link = document.getElementById("videoLink").value.trim();
+  const duration = Number(document.getElementById("videoDuration").value);
+
+  if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(link)){
+   document.getElementById("uploadStatus").textContent =
+    "Please enter a valid YouTube link.";
+   return;
+  }
+
+  if(type === "clip" && (duration < 3 || duration > 30)){
+   document.getElementById("uploadStatus").textContent =
+    "Clips must be 3–30 seconds.";
+   return;
+  }
+
+  if(type === "long" && (duration < 30 || duration > 120)){
+   document.getElementById("uploadStatus").textContent =
+    "Long videos must be 30–120 seconds.";
+   return;
+  }
+ }
+
+ if(type === "photo" && !document.getElementById("photoFile").files.length){
+  document.getElementById("uploadStatus").textContent =
+   "Please select one photo.";
+  return;
+ }
+
+ document.getElementById("uploadStatus").textContent =
+  "Form checked! Online publishing is not connected yet.";
 }
 </script>
+
 </body>
 </html>
