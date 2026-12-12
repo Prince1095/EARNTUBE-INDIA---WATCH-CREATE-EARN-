@@ -3,526 +3,401 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EARNTUBE INDIA - WATCH CREATE EARN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EARNTUBE INDIA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{background:#111;border-bottom:1px solid #b88a22;padding:16px;text-align:center;color:#f4c451;font-size:22px;font-weight:bold}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#151515;position:sticky;top:0}
+button{background:#c99a2e;color:#111;border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:pointer}
+nav button{white-space:nowrap}
+main{max-width:700px;margin:auto;padding:14px}
+.panel,.post{background:#171717;border:1px solid #654c1c;border-radius:12px;padding:15px;margin:12px 0}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#090909;color:white;border:1px solid #76591f;border-radius:7px}
+textarea{min-height:85px}
+h2,h3{color:#f4c451}
+small{color:#aaa}
+.hidden{display:none}
+img.postimg{width:100%;border-radius:9px;margin-top:9px}
+.channel-head{text-align:center}
+.channel-head img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #d5a536}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions button{padding:9px}
+</style>
+</head>
+<body>
+<header>👑 EARNTUBE INDIA</header>
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('upload')">Photo Post</button>
+<button onclick="show('channel')">My Channel</button>
+<button onclick="show('wallet')">Wallet</button>
+<button onclick="show('profile')">Profile</button>
+<button onclick="logout()">Logout</button>
+</nav>
+
+<main>
+<section id="auth" class="panel">
+<h2>Login / Register</h2>
+<input id="email" type="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<input id="displayName" placeholder="Your name (for registration)">
+<div class="actions">
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+<button onclick="resetPassword()">Forgot Password</button>
+</div>
+<p id="authMsg"></p>
+</section>
+
+<section id="app" class="hidden">
+<section id="home">
+<h2>Home Feed</h2>
+<div id="feed">Loading posts...</div>
+</section>
+
+<section id="upload" class="hidden">
+<div class="panel">
+<h2>Create Photo Post</h2>
+<input id="postTitle" placeholder="Post title">
+<select id="postCategory">
+<option>General</option><option>Education</option><option>Entertainment</option><option>Technology</option><option>News</option>
+</select>
+<input id="postPhoto" type="file" accept="image/jpeg,image/png,image/webp">
+<small>One photo only. Maximum 5 MB.</small>
+<button onclick="publishPost()">Publish Post</button>
+<p id="uploadMsg"></p>
+</div>
+</section>
+
+<section id="channel" class="hidden">
+<div class="panel" id="noChannel">
+<h2>Create Your Channel</h2>
+<p>अपना EARNTUBE चैनल बनाइए।</p>
+<button onclick="show('createChannel')">＋ Create Channel</button>
+</div>
+
+<div class="panel hidden" id="createChannel">
+<h2>Create Channel</h2>
+<input id="channelName" placeholder="Channel Name">
+<input id="channelHandle" placeholder="Handle e.g. @MyChannel">
+<textarea id="channelAbout" placeholder="About your channel"></textarea>
+<label>Channel DP</label>
+<input id="channelDP" type="file" accept="image/jpeg,image/png,image/webp">
+<button onclick="createChannel()">Create Channel</button>
+<p id="channelMsg"></p>
+</div>
+
+<div class="panel hidden" id="myChannel">
+<div class="channel-head">
+<img id="myDP" src="" alt="Channel DP">
+<h2 id="myChannelName"></h2>
+<p id="myHandle"></p>
+<p id="myAbout"></p>
+</div>
+<div class="actions">
+<button onclick="show('dashboard')">Channel Dashboard</button>
+<button onclick="show('analysis')">Channel Analysis</button>
+<button onclick="show('editChannel')">Edit Channel</button>
+</div>
+</div>
+
+<div class="panel hidden" id="editChannel">
+<h2>Edit Channel</h2>
+<input id="editName" placeholder="Channel Name">
+<input id="editHandle" placeholder="Handle">
+<textarea id="editAbout" placeholder="About"></textarea>
+<input id="editDP" type="file" accept="image/jpeg,image/png,image/webp">
+<button onclick="saveChannel()">Save Changes</button>
+<p id="editMsg"></p>
+</div>
+
+<div class="panel hidden" id="dashboard">
+<h2>Channel Dashboard</h2>
+<p>Channel: <b id="dashName"></b></p>
+<p>Handle: <b id="dashHandle"></b></p>
+<p>Total Posts: <b id="dashPosts">0</b></p>
+<p>Total Views: <b id="dashViews">0</b></p>
+<p>Total Likes: <b id="dashLikes">0</b></p>
+<p>Total Comments: <b id="dashComments">0</b></p>
+<button onclick="show('channel')">Back to Channel</button>
+</div>
+
+<div class="panel hidden" id="analysis">
+<h2>Channel Analysis</h2>
+<p>Total Posts: <b id="aPosts">0</b></p>
+<p>Total Views: <b id="aViews">0</b></p>
+<p>Total Likes: <b id="aLikes">0</b></p>
+<p>Total Comments: <b id="aComments">0</b></p>
+<small>ये आँकड़े इस ऐप में उपलब्ध पोस्ट, लाइक और कमेंट के आधार पर हैं।</small>
+<button onclick="show('channel')">Back to Channel</button>
+</div>
+</section>
+
+<section id="wallet" class="hidden">
+<div class="panel">
+<h2>Wallet</h2>
+<h3>0 Coins</h3>
+<p>Demo wallet • 25 Coins = ₹1 (display conversion only)</p>
+<small>अभी वास्तविक कमाई या पैसे निकालने की सुविधा चालू नहीं है।</small>
+</div>
+</section>
+
+<section id="profile" class="hidden">
+<div class="panel">
+<h2>Profile</h2>
+<p id="profileEmail"></p>
+<p id="profileName"></p>
+<button onclick="show('channel')">My Channel</button>
+</div>
+</section>
+</section>
+</main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:#f5d77b;font-family:Arial,sans-serif}
-header{text-align:center;padding:22px 10px;background:#111;border-bottom:1px solid #b58b32}
-.logo{font-size:25px;font-weight:bold}
-.tag{font-size:11px;letter-spacing:3px;color:#ddd;margin-top:7px}
-nav{display:flex;gap:7px;overflow-x:auto;padding:10px;background:#171717}
-nav button{white-space:nowrap;background:#292929;color:#f5d77b;border:1px solid #80621e;padding:11px 14px;border-radius:20px}
-main{max-width:700px;margin:auto;padding:12px}
-.panel,.post{background:#151515;border:1px solid #80621e;border-radius:13px;padding:16px;margin:14px 0}
-h2,h3{color:#f8df8a}
-input,select{width:100%;padding:12px;margin:8px 0;background:#242424;color:white;border:1px solid #80621e;border-radius:7px}
-.gold{width:100%;padding:13px;border:0;border-radius:8px;background:linear-gradient(120deg,#9b7020,#f8df8a,#a77b26);font-weight:bold;color:#111;margin:7px 0}
-.secondary{width:100%;padding:12px;background:#292929;color:#f5d77b;border:1px solid #80621e;border-radius:8px;margin:6px 0}
-.small{font-size:12px;color:#aaa;line-height:1.6}
-.status{font-size:13px;min-height:20px;color:#f5d77b;overflow-wrap:anywhere}
-.hidden{display:none!important}
-.post-meta{font-size:11px;color:#aaa;margin-top:12px}
-.photo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
-.photo-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
-.post-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.post-actions button{background:#292929;color:#f5d77b;border:1px solid #80621e;border-radius:7px;padding:9px}
-.comment{padding:9px;background:#222;border-radius:7px;margin:7px 0;font-size:13px}
-footer{text-align:center;padding:25px;color:#aaa;font-size:12px}
-</style>
-</head>
-
-<body>
-<header>
- <div class="logo">👑 EARNTUBE INDIA</div>
- <div class="tag">WATCH • CREATE • EARN</div>
-</header>
-
-<nav>
- <button onclick="showPage('home')">Home</button>
- <button onclick="showPage('upload')">Photo Post</button>
- <button onclick="showPage('wallet')">Wallet</button>
- <button onclick="showPage('profile')">Profile</button>
-</nav>
-
-<main>
-<section id="authPage" class="panel">
- <h2>👑 Welcome to EARNTUBE INDIA</h2>
- <p class="small">Create your account or login.</p>
- <h3>Create Account</h3>
- <input id="regName" placeholder="Your Name" maxlength="50">
- <input id="regEmail" type="email" placeholder="Email Address">
- <input id="regPassword" type="password" placeholder="Create Password">
- <button class="gold" onclick="register()">REGISTER</button>
- <hr style="border-color:#55421c;margin:20px 0">
- <h3>Login</h3>
- <input id="loginEmail" type="email" placeholder="Email Address">
- <input id="loginPassword" type="password" placeholder="Password">
- <button class="gold" onclick="login()">LOGIN</button>
- <button class="secondary" onclick="resetPassword()">FORGOT PASSWORD?</button>
- <p id="authStatus" class="status"></p>
- <p class="small">Email + Password Login Only.</p>
-</section>
-
-<section id="home" class="page">
- <div class="panel">
-  <h2>🏠 Public Home Feed</h2>
-  <p class="small">Discover posts from EARNTUBE INDIA users.</p>
-  <p id="feedStatus" class="status">Loading posts...</p>
-  <div id="feed"></div>
- </div>
-</section>
-
-<section id="upload" class="page hidden">
- <div class="panel">
-  <h2>📸 Create Photo Post</h2>
-  <p class="small">Select up to 3 photos.</p>
-  <input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp" multiple onchange="previewPhotos()">
-  <div id="photoPreview" class="photo-grid"></div>
-  <input id="postTitle" maxlength="100" placeholder="Post Title">
-  <select id="postCategory">
-   <option value="">Choose Category</option>
-   <option>Entertainment</option>
-   <option>Education</option>
-   <option>Technology</option>
-   <option>Gaming</option>
-   <option>News</option>
-   <option>Art</option>
-   <option>Photography</option>
-   <option>Other</option>
-  </select>
-  <button class="gold" id="publishButton" onclick="publishPost()">PUBLISH PHOTO POST</button>
-  <p id="uploadStatus" class="status"></p>
-  <p class="small">Testing mode: selected photos upload to Fileboy and their URLs are saved in Firestore.</p>
- </div>
-</section>
-
-<section id="wallet" class="page hidden">
- <div class="panel">
-  <h2>💰 My Wallet</h2>
-  <h1>0 Coins</h1>
-  <p>25 Coins = ₹1</p>
-  <p class="small">Wallet earnings and withdrawals are not connected yet.</p>
- </div>
-</section>
-
-<section id="profile" class="page hidden">
- <div class="panel">
-  <h2>👤 My Profile</h2>
-  <p id="profileName">Welcome to EARNTUBE INDIA.</p>
-  <p id="profileEmail" class="small"></p>
-  <button class="secondary" onclick="logout()">LOGOUT</button>
- </div>
-</section>
-</main>
-
-<footer>© EARNTUBE INDIA • WATCH • CREATE • EARN</footer>
-
 <script>
 const firebaseConfig = {
- apiKey: "AIzaSyC730UgvO2I6XbTCi_bd1Je34BKnJoGsSk",
- authDomain: "earntube-india.firebaseapp.com",
- projectId: "earntube-india",
- storageBucket: "earntube-india.firebasestorage.app",
- messagingSenderId: "276096826228",
- appId: "1:276096826228:web:4b4cd111a86706803f4a21",
- measurementId: "G-CGY61K1MH6"
+  apiKey: "AIzaSyC730UgvO2I6XbTCi_bd1Je34BKnJoGsSk",
+  authDomain: "earntube-india.firebaseapp.com",
+  projectId: "earntube-india",
+  storageBucket: "earntube-india.firebasestorage.app",
+  messagingSenderId: "276096826228",
+  appId: "1:276096826228:web:4b4cd111a86706803f4a21",
+  measurementId: "G-CGY61K1MH6"
 };
-
 firebase.initializeApp(firebaseConfig);
 const auth=firebase.auth();
 const db=firebase.firestore();
 
-const FILEBOY_PUBLIC_KEY = "3fb692aa-9cfe-4af2-a882-753a6c3e4c3a";
-const FILEBOY_UPLOAD_URL = "https://api.fileboy.io/files/upload";
+const FILEBOY_PUBLIC_KEY="3fb692aa-9cfe-4af2-a882-753a6c3e4c3a";
+const FILEBOY_UPLOAD_URL="https://api.fileboy.io/files/upload";
+let currentUser=null;
+let channelData=null;
+let postsCache=[];
 
-function msg(id,text){
- document.getElementById(id).textContent=text;
-}
-
-function register(){
- const name=document.getElementById("regName").value.trim();
- const email=document.getElementById("regEmail").value.trim();
- const password=document.getElementById("regPassword").value;
-
- if(!name||!email||!password){
-  msg("authStatus","Please fill all fields.");
-  return;
+function show(id){
+ document.querySelectorAll('main section[id]').forEach(s=>s.classList.add('hidden'));
+ if(id==='home'||id==='upload'||id==='channel'||id==='wallet'||id==='profile'){
+   document.getElementById('app').classList.remove('hidden');
+   document.getElementById(id).classList.remove('hidden');
+ }else{
+   document.getElementById('app').classList.remove('hidden');
+   document.getElementById('channel').classList.remove('hidden');
+   ['createChannel','myChannel','editChannel','dashboard','analysis'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+   document.getElementById(id).classList.remove('hidden');
  }
- if(password.length<6){
-  msg("authStatus","Password must be at least 6 characters.");
-  return;
- }
-
- msg("authStatus","Creating account...");
- auth.createUserWithEmailAndPassword(email,password)
- .then(result=>result.user.updateProfile({displayName:name}))
- .then(()=>msg("authStatus","Registration successful!"))
- .catch(error=>msg("authStatus",error.message));
+ if(id==='home')loadPosts();
+ if(id==='channel')loadChannel();
+ if(id==='dashboard'||id==='analysis')loadAnalysis();
+ if(id==='profile')loadProfile();
 }
 
-function login(){
- const email=document.getElementById("loginEmail").value.trim();
- const password=document.getElementById("loginPassword").value;
- if(!email||!password){
-  msg("authStatus","Enter email and password.");
-  return;
- }
- msg("authStatus","Logging in...");
- auth.signInWithEmailAndPassword(email,password)
- .then(()=>msg("authStatus","Login successful!"))
- .catch(error=>msg("authStatus",error.message));
+async function register(){
+ const e=email.value.trim(),p=password.value,n=displayName.value.trim();
+ if(!e||!p||!n)return authMsg.textContent="सभी जानकारी भरें।";
+ try{
+  const c=await auth.createUserWithEmailAndPassword(e,p);
+  await c.user.updateProfile({displayName:n});
+  await db.collection('users').doc(c.user.uid).set({displayName:n,email:e,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+ }catch(err){authMsg.textContent=err.message}
 }
-
-function resetPassword(){
- const email=document.getElementById("loginEmail").value.trim();
- if(!email){
-  msg("authStatus","Enter your email first.");
-  return;
- }
- auth.sendPasswordResetEmail(email)
- .then(()=>msg("authStatus","Password reset email sent."))
- .catch(error=>msg("authStatus",error.message));
+async function login(){
+ try{await auth.signInWithEmailAndPassword(email.value.trim(),password.value)}
+ catch(err){authMsg.textContent=err.message}
 }
-
-function logout(){
- auth.signOut().then(()=>showPage("home"));
+async function resetPassword(){
+ if(!email.value.trim())return authMsg.textContent="पहले Email भरें।";
+ try{await auth.sendPasswordResetEmail(email.value.trim());authMsg.textContent="Password reset email भेज दिया गया।"}
+ catch(err){authMsg.textContent=err.message}
 }
+async function logout(){try{await auth.signOut()}catch(e){alert(e.message)}}
 
-auth.onAuthStateChanged(user=>{
- document.getElementById("authPage").classList.toggle("hidden",!!user);
- document.getElementById("profileName").textContent=
-  user?"Welcome, "+(user.displayName||"User")+"!":"Welcome to EARNTUBE INDIA.";
- document.getElementById("profileEmail").textContent=user?user.email:"";
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ auth.classList.toggle('hidden',!!user);
+ app.classList.toggle('hidden',!user);
+ if(user){show('home');loadChannel();loadProfile()}
 });
 
-function showPage(page){
- document.querySelectorAll(".page").forEach(el=>el.classList.add("hidden"));
- document.getElementById(page).classList.remove("hidden");
-}
-
-let selectedPhotos=[];
-
-function previewPhotos(){
- const input=document.getElementById("photoFiles");
- const preview=document.getElementById("photoPreview");
- preview.replaceChildren();
- selectedPhotos=Array.from(input.files||[]);
-
- if(selectedPhotos.length>3){
-  selectedPhotos=[];
-  input.value="";
-  msg("uploadStatus","Maximum 3 photos allowed.");
-  return;
- }
-
- for(const file of selectedPhotos){
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
-   selectedPhotos=[];
-   input.value="";
-   msg("uploadStatus","Only JPG, PNG or WEBP images allowed.");
-   preview.replaceChildren();
-   return;
-  }
-  if(file.size>5*1024*1024){
-   selectedPhotos=[];
-   input.value="";
-   msg("uploadStatus","Each photo must be 5 MB or smaller.");
-   preview.replaceChildren();
-   return;
-  }
-  const img=document.createElement("img");
-  img.src=URL.createObjectURL(file);
-  preview.appendChild(img);
- }
- msg("uploadStatus",selectedPhotos.length+" photo(s) selected.");
-}
-
-async function uploadToFileboy(file){
- const formData=new FormData();
- formData.append("file",file);
- formData.append("data",JSON.stringify({
-  name:file.name,
-  metadata:{app:"EARNTUBE INDIA"}
- }));
-
+async function uploadImage(file){
+ if(!file)throw new Error("Photo चुनें।");
+ if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error("केवल JPG, PNG या WebP फोटो चुनें।");
+ if(file.size>5*1024*1024)throw new Error("Photo 5 MB से छोटी होनी चाहिए।");
+ const form=new FormData();
+ form.append("file",file);
+ form.append("data",JSON.stringify({name:file.name}));
  const response=await fetch(FILEBOY_UPLOAD_URL,{
   method:"POST",
-  headers:{
-   "Authorization":"public "+FILEBOY_PUBLIC_KEY
-  },
-  body:formData
+  headers:{Authorization:"public "+FILEBOY_PUBLIC_KEY},
+  body:form
  });
-
  const result=await response.json();
-
- if(!response.ok){
-  throw new Error(result.message||result.error||"Fileboy upload failed");
- }
-
- if(!result.data||!result.data.id){
-  throw new Error("Fileboy did not return a file ID.");
- }
-
- return {
-  fileId:result.data.id,
-  url:"https://api.fileboy.io/files/get/"+result.data.id
- };
+ if(!response.ok||!result.data||!result.data.id)throw new Error(result.message||"Photo upload नहीं हुआ।");
+ return {fileId:result.data.id,url:"https://api.fileboy.io/files/get/"+result.data.id};
 }
 
 async function publishPost(){
- const user=auth.currentUser;
- if(!user){
-  msg("uploadStatus","Please login first.");
-  return;
- }
-
- const title=document.getElementById("postTitle").value.trim();
- const category=document.getElementById("postCategory").value;
- const button=document.getElementById("publishButton");
-
- if(selectedPhotos.length<1||selectedPhotos.length>3){
-  msg("uploadStatus","Select 1 to 3 photos.");
-  return;
- }
- if(!title||!category){
-  msg("uploadStatus","Title and Category are required.");
-  return;
- }
-
- button.disabled=true;
- msg("uploadStatus","Uploading photos... Please wait.");
-
+ const title=postTitle.value.trim(),category=postCategory.value,file=postPhoto.files[0];
+ if(!title||!file)return uploadMsg.textContent="Title और photo भरें।";
  try{
-  const uploadedPhotos=[];
-
-  for(let i=0;i<selectedPhotos.length;i++){
-   msg("uploadStatus","Uploading photo "+(i+1)+" of "+selectedPhotos.length+"...");
-   const uploaded=await uploadToFileboy(selectedPhotos[i]);
-   uploadedPhotos.push(uploaded);
-  }
-
-  msg("uploadStatus","Saving post...");
-
-  await db.collection("posts").add({
-   title:title,
-   category:category,
-   photos:uploadedPhotos,
-   ownerId:user.uid,
-   ownerName:user.displayName||"User",
+  uploadMsg.textContent="Photo upload हो रहा है...";
+  const photo=await uploadImage(file);
+  await db.collection('posts').add({
+   title,category,photos:[photo],ownerId:currentUser.uid,
+   ownerName:currentUser.displayName||currentUser.email,
    createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
-
-  msg("uploadStatus","Photo post published successfully!");
-  document.getElementById("photoFiles").value="";
-  document.getElementById("postTitle").value="";
-  document.getElementById("postCategory").value="";
-  document.getElementById("photoPreview").replaceChildren();
-  selectedPhotos=[];
-  showPage("home");
-
- }catch(error){
-  msg("uploadStatus","Error: "+error.message);
- }finally{
-  button.disabled=false;
- }
+  uploadMsg.textContent="Post publish हो गया!";
+  postTitle.value="";postPhoto.value="";
+  show('home');
+ }catch(e){uploadMsg.textContent=e.message}
 }
 
-function makeButton(label,action){
- const b=document.createElement("button");
- b.textContent=label;
- b.addEventListener("click",action);
- return b;
-}
-
-function createPostCard(doc){
- const data=doc.data();
- const card=document.createElement("article");
- card.className="post";
-
- const title=document.createElement("h3");
- title.textContent=data.title||"Untitled";
- card.appendChild(title);
-
- const category=document.createElement("p");
- category.className="small";
- category.textContent="Category: "+(data.category||"Other");
- card.appendChild(category);
-
- if(Array.isArray(data.photos)){
-  const grid=document.createElement("div");
-  grid.className="photo-grid";
-  data.photos.forEach(photo=>{
-   if(!photo.url)return;
-   const img=document.createElement("img");
-   img.src=photo.url;
-   img.alt=data.title||"Post photo";
-   img.loading="lazy";
-   grid.appendChild(img);
-  });
-  card.appendChild(grid);
- }
-
- const owner=document.createElement("p");
- owner.className="post-meta";
- owner.textContent="Posted by "+(data.ownerName||"User");
- card.appendChild(owner);
-
- const actions=document.createElement("div");
- actions.className="post-actions";
- actions.appendChild(makeButton("❤️ Like",()=>likePost(doc.id)));
- actions.appendChild(makeButton("💬 Comments",()=>openComments(doc.id)));
-
- if(auth.currentUser&&auth.currentUser.uid===data.ownerId){
-  actions.appendChild(makeButton("✏️ Edit",()=>editPost(doc.id,data)));
-  actions.appendChild(makeButton("🗑 Delete",()=>deletePost(doc.id)));
- }
- card.appendChild(actions);
-
- const commentArea=document.createElement("div");
- commentArea.id="comments-"+doc.id;
- card.appendChild(commentArea);
- return card;
-}
-
-function renderPosts(docs){
- const feed=document.getElementById("feed");
- feed.replaceChildren();
- if(docs.length===0){
-  feed.textContent="No posts yet. Be the first to publish!";
-  return;
- }
- docs.forEach(doc=>feed.appendChild(createPostCard(doc)));
-}
-
-db.collection("posts").orderBy("createdAt","desc").onSnapshot(snapshot=>{
- renderPosts(snapshot.docs);
- msg("feedStatus",snapshot.size+" post(s) loaded.");
-},error=>{
- msg("feedStatus","Feed error: "+error.message);
-});
-
-async function likePost(postId){
- const user=auth.currentUser;
- if(!user){alert("Please login to Like.");return;}
- const ref=db.collection("posts").doc(postId).collection("likes").doc(user.uid);
+async function loadPosts(){
+ const box=document.getElementById('feed');
+ box.innerHTML="Loading...";
  try{
-  const snap=await ref.get();
-  if(snap.exists){
-   await ref.delete();
-   alert("Like removed.");
-  }else{
-   await ref.set({
-    ownerId:user.uid,
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  const snap=await db.collection('posts').orderBy('createdAt','desc').limit(50).get();
+  postsCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+  box.innerHTML="";
+  for(const p of postsCache){
+   const card=document.createElement('div');card.className='post';
+   const title=document.createElement('h3');title.textContent=p.title||"";
+   const owner=document.createElement('small');owner.textContent="By "+(p.ownerName||"User")+" • "+(p.category||"General");
+   card.append(title,owner);
+   (p.photos||[]).forEach(photo=>{
+    const img=document.createElement('img');img.className='postimg';img.src=photo.url;img.alt=p.title||"Post photo";card.append(img);
    });
-   alert("Liked!");
-  }
- }catch(error){alert("Like error: "+error.message);}
-}
-
-async function openComments(postId){
- const area=document.getElementById("comments-"+postId);
- area.replaceChildren();
-
- const heading=document.createElement("h3");
- heading.textContent="Comments";
- area.appendChild(heading);
-
- const input=document.createElement("input");
- input.placeholder="Write a comment";
- input.maxLength=500;
- area.appendChild(input);
-
- const send=makeButton("SEND COMMENT",async()=>{
-  if(!auth.currentUser){alert("Please login to comment.");return;}
-  const text=input.value.trim();
-  if(!text)return;
-  try{
-   await db.collection("posts").doc(postId).collection("comments").add({
-    text,
-    ownerId:auth.currentUser.uid,
-    ownerName:auth.currentUser.displayName||"User",
-    createdAt:firebase.firestore.FieldValue.serverTimestamp()
-   });
-   input.value="";
-   loadComments(postId,area);
-  }catch(error){alert("Comment error: "+error.message);}
- });
- area.appendChild(send);
- await loadComments(postId,area);
-}
-
-async function loadComments(postId,area){
- area.querySelectorAll(".comment").forEach(el=>el.remove());
- try{
-  const snap=await db.collection("posts").doc(postId).collection("comments")
-   .orderBy("createdAt","asc").get();
-
-  snap.forEach(doc=>{
-   const data=doc.data();
-   const box=document.createElement("div");
-   box.className="comment";
-
-   const text=document.createElement("div");
-   text.textContent=(data.ownerName||"User")+": "+data.text;
-   box.appendChild(text);
-
-   if(auth.currentUser&&auth.currentUser.uid===data.ownerId){
-    box.appendChild(makeButton("Edit",()=>editComment(postId,doc.id,data,area)));
-    box.appendChild(makeButton("Delete",()=>deleteComment(postId,doc.id,area)));
+   const actions=document.createElement('div');actions.className='actions';
+   const like=document.createElement('button');like.textContent="Like";like.onclick=()=>toggleLike(p.id);
+   const comment=document.createElement('button');comment.textContent="Comments";comment.onclick=()=>showComments(p.id);
+   actions.append(like,comment);
+   if(currentUser&&p.ownerId===currentUser.uid){
+    const del=document.createElement('button');del.textContent="Delete";del.onclick=()=>deletePost(p.id);actions.append(del);
    }
-   area.appendChild(box);
+   card.append(actions);
+   const comments=document.createElement('div');comments.id="comments-"+p.id;card.append(comments);
+   box.append(card);
+  }
+  if(!postsCache.length)box.textContent="अभी कोई पोस्ट नहीं है।";
+ }catch(e){box.textContent="Feed error: "+e.message}
+}
+
+async function toggleLike(postId){
+ const ref=db.collection('posts').doc(postId).collection('likes').doc(currentUser.uid);
+ try{
+  const s=await ref.get();
+  if(s.exists)await ref.delete();
+  else await ref.set({ownerId:currentUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  loadPosts();
+ }catch(e){alert(e.message)}
+}
+async function deletePost(id){
+ if(!confirm("क्या आप यह पोस्ट हटाना चाहते हैं?"))return;
+ try{await db.collection('posts').doc(id).delete();loadPosts()}
+ catch(e){alert(e.message)}
+}
+async function showComments(id){
+ const box=document.getElementById('comments-'+id);
+ box.innerHTML='<input id="comment-'+id+'" placeholder="Write a comment"><button onclick="addComment(\''+id+'\')">Send</button><div id="commentList-'+id+'">Loading...</div>';
+ try{
+  const s=await db.collection('posts').doc(id).collection('comments').orderBy('createdAt','asc').get();
+  const list=document.getElementById('commentList-'+id);list.innerHTML="";
+  s.forEach(d=>{
+   const p=document.createElement('p');p.textContent=(d.data().ownerName||"User")+": "+d.data().text;list.append(p);
   });
- }catch(error){
-  const p=document.createElement("p");
-  p.className="small";
-  p.textContent="Comments: "+error.message;
-  area.appendChild(p);
- }
+ }catch(e){box.textContent=e.message}
 }
-
-async function editComment(postId,commentId,data,area){
- const updated=prompt("Edit your comment:",data.text||"");
- if(updated===null||!updated.trim())return;
+async function addComment(id){
+ const field=document.getElementById('comment-'+id),text=field.value.trim();
+ if(!text||text.length>500)return alert("Comment 1 से 500 characters का होना चाहिए।");
  try{
-  await db.collection("posts").doc(postId).collection("comments")
-   .doc(commentId).update({text:updated.trim()});
-  loadComments(postId,area);
- }catch(error){alert(error.message);}
-}
-
-async function deleteComment(postId,commentId,area){
- if(!confirm("Delete your comment?"))return;
- try{
-  await db.collection("posts").doc(postId).collection("comments").doc(commentId).delete();
-  loadComments(postId,area);
- }catch(error){alert(error.message);}
-}
-
-async function editPost(postId,data){
- const title=prompt("Edit title:",data.title||"");
- if(title===null||!title.trim())return;
- const category=prompt("Edit category:",data.category||"Other");
- if(category===null||!category.trim())return;
- try{
-  await db.collection("posts").doc(postId).update({
-   title:title.trim(),
-   category:category.trim()
+  await db.collection('posts').doc(id).collection('comments').add({
+   text,ownerId:currentUser.uid,ownerName:currentUser.displayName||currentUser.email,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
   });
- }catch(error){alert("Edit error: "+error.message);}
+  showComments(id);
+ }catch(e){alert(e.message)}
 }
 
-async function deletePost(postId){
- if(!confirm("Delete your post?"))return;
+async function createChannel(){
+ const name=channelName.value.trim(),handle=channelHandle.value.trim().toLowerCase(),about=channelAbout.value.trim(),file=channelDP.files[0];
+ if(!name||!handle||!file)return channelMsg.textContent="Name, Handle और Channel DP जरूरी हैं।";
+ if(!/^@[a-z0-9_]{3,30}$/.test(handle))return channelMsg.textContent="Handle @ से शुरू हो और 3-30 अक्षर का हो।";
  try{
-  await db.collection("posts").doc(postId).delete();
- }catch(error){alert("Delete error: "+error.message);}
+  channelMsg.textContent="Channel DP upload हो रही है...";
+  const photo=await uploadImage(file);
+  const existing=await db.collection('channels').where('handle','==',handle).get();
+  if(!existing.empty)throw new Error("यह Handle पहले से लिया जा चुका है।");
+  await db.collection('channels').doc(currentUser.uid).set({
+   ownerId:currentUser.uid,name,handle,about,photoURL:photo.url,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+  channelMsg.textContent="Channel बन गया!";
+  loadChannel();
+ }catch(e){channelMsg.textContent=e.message}
+}
+
+async function loadChannel(){
+ if(!currentUser)return;
+ try{
+  const d=await db.collection('channels').doc(currentUser.uid).get();
+  const exists=d.exists;
+  noChannel.classList.toggle('hidden',exists);
+  myChannel.classList.toggle('hidden',!exists);
+  if(exists){
+   channelData=d.data();
+   myChannelName.textContent=channelData.name;
+   myHandle.textContent=channelData.handle;
+   myAbout.textContent=channelData.about||"";
+   myDP.src=channelData.photoURL||"";
+   editName.value=channelData.name||"";
+   editHandle.value=channelData.handle||"";
+   editAbout.value=channelData.about||"";
+  }else channelData=null;
+ }catch(e){channelMsg.textContent=e.message}
+}
+
+async function saveChannel(){
+ if(!channelData)return;
+ const name=editName.value.trim(),handle=editHandle.value.trim().toLowerCase(),about=editAbout.value.trim();
+ if(!name||!/^@[a-z0-9_]{3,30}$/.test(handle))return editMsg.textContent="Name और सही Handle भरें।";
+ try{
+  const duplicate=await db.collection('channels').where('handle','==',handle).get();
+  if(duplicate.docs.some(d=>d.id!==currentUser.uid))throw new Error("Handle पहले से मौजूद है।");
+  let photoURL=channelData.photoURL;
+  if(editDP.files[0])photoURL=(await uploadImage(editDP.files[0])).url;
+  await db.collection('channels').doc(currentUser.uid).update({name,handle,about,photoURL});
+  editMsg.textContent="Channel अपडेट हो गया!";
+  loadChannel();
+ }catch(e){editMsg.textContent=e.message}
+}
+
+async function loadAnalysis(){
+ if(!currentUser)return;
+ try{
+  const ch=await db.collection('channels').doc(currentUser.uid).get();
+  if(!ch.exists)return;
+  const s=await db.collection('posts').where('ownerId','==',currentUser.uid).get();
+  let likes=0,comments=0;
+  for(const d of s.docs){
+   const [l,c]=await Promise.all([
+    d.ref.collection('likes').get(),d.ref.collection('comments').get()
+   ]);
+   likes+=l.size;comments+=c.size;
+  }
+  const values={dashName:ch.data().name,dashHandle:ch.data().handle,dashPosts:s.size,dashViews:0,dashLikes:likes,dashComments:comments,
+   aPosts:s.size,aViews:0,aLikes:likes,aComments:comments};
+  Object.entries(values).forEach(([id,v])=>document.getElementById(id).textContent=v);
+ }catch(e){console.log(e)}
+}
+async function loadProfile(){
+ if(!currentUser)return;
+ profileEmail.textContent="Email: "+(currentUser.email||"");
+ profileName.textContent="Name: "+(currentUser.displayName||"User");
 }
 </script>
 </body>
