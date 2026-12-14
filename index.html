@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding-bottom:85px;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:100;background:#111;border-bottom:1px solid #b88a22;padding:15px;text-align:center;color:#f4c451;font-size:21px;font-weight:bold}
+header{position:sticky;top:0;z-index:100;background:#111;border-bottom:1px solid #b88a22;padding:13px;text-align:center;color:#f4c451;font-size:21px;font-weight:bold}
 header small{display:block;font-size:10px;letter-spacing:3px;margin-top:4px}
 main{max-width:700px;margin:auto;padding:12px}
 .panel,.post{background:#171717;border:1px solid #654c1c;border-radius:12px;padding:15px;margin:12px 0}
@@ -27,11 +27,16 @@ small{color:#aaa}
 .bottom-nav button.active{color:#f4c451}
 .bottom-nav span{font-size:21px}
 .muted{color:#aaa;font-size:13px}
+.search{border:1px solid #b88a22;border-radius:20px}
+.video-player{width:100%;aspect-ratio:16/9;background:#000;border:0;border-radius:9px}
+.video-card{background:#111;border:1px solid #493816;border-radius:12px;padding:10px;margin:12px 0}
+.video-card h3{margin:8px 0}
 </style>
 </head>
 <body>
 
-<header>👑 EARNTUBE INDIA<small>WATCH • CREATE • EARN</small></header>
+<header>👑 EARNTUBE INDIA
+<small>WATCH • CREATE • EARN</small></header>
 
 <main>
 <section id="auth" class="panel">
@@ -48,27 +53,52 @@ small{color:#aaa}
 </section>
 
 <div id="app" class="hidden">
+
 <section id="home">
 <h2>Home Feed</h2>
+<input class="search" id="searchBox" placeholder="🔍 Search videos..." oninput="renderVideos()">
+<div class="actions">
+<button onclick="setVideoFilter('all')">All</button>
+<button onclick="setVideoFilter('clip')">Clips</button>
+<button onclick="setVideoFilter('long')">Long Videos</button>
+</div>
+<h3>🎬 Videos</h3>
+<div id="videoFeed">Loading videos...</div>
+<h3>📸 Community Posts</h3>
 <div id="feed">Loading posts...</div>
 </section>
 
 <section id="upload" class="hidden">
 <div class="panel">
-<h2>＋ Create Photo Post</h2>
+<h2>📸 Create Photo Post</h2>
 <input id="postTitle" placeholder="Post Title">
 <select id="postCategory">
-<option>General</option>
-<option>Education</option>
-<option>Entertainment</option>
-<option>Technology</option>
-<option>News</option>
-<option>Sports</option>
+<option>General</option><option>Education</option>
+<option>Entertainment</option><option>Technology</option>
+<option>News</option><option>Sports</option>
 </select>
 <input id="postPhoto" type="file" accept="image/jpeg,image/png,image/webp">
 <p class="muted">One photo only • Maximum 5 MB</p>
 <button onclick="publishPost()">Publish Post</button>
 <p id="uploadMsg" class="muted"></p>
+</div>
+
+<div class="panel">
+<h2>🎥 Upload Video</h2>
+<select id="videoType" onchange="updateVideoLimit()">
+<option value="clip">Clips</option>
+<option value="long">Long Video</option>
+</select>
+<input id="videoTitle" placeholder="Video Title">
+<select id="videoCategory">
+<option>General</option><option>Education</option>
+<option>Entertainment</option><option>Technology</option>
+<option>News</option><option>Sports</option>
+</select>
+<input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
+<p id="videoLimit" class="muted">Clips: 20 MB • 30 seconds maximum</p>
+<button onclick="publishVideo()">Upload Video</button>
+<p id="videoMsg" class="muted"></p>
 </div>
 </section>
 
@@ -120,6 +150,7 @@ small{color:#aaa}
 <p>Channel: <b id="dashName"></b></p>
 <p>Handle: <b id="dashHandle"></b></p>
 <p>Total Posts: <b id="dashPosts">0</b></p>
+<p>Total Videos: <b id="dashVideos">0</b></p>
 <p>Total Likes: <b id="dashLikes">0</b></p>
 <p>Total Comments: <b id="dashComments">0</b></p>
 <button onclick="openChannelPage('myChannel')">Back to Channel</button>
@@ -128,18 +159,17 @@ small{color:#aaa}
 <div id="analysis" class="panel hidden">
 <h2>Channel Analysis</h2>
 <p>Total Posts: <b id="aPosts">0</b></p>
+<p>Total Videos: <b id="aVideos">0</b></p>
 <p>Total Likes: <b id="aLikes">0</b></p>
 <p>Total Comments: <b id="aComments">0</b></p>
-<p>Total Views: <b>Not available yet</b></p>
-<p class="muted">ये आँकड़े आपके पोस्ट, लाइक और कमेंट से निकाले जाते हैं।</p>
+<p>Total Views: <b>Tracking not available yet</b></p>
 <button onclick="openChannelPage('myChannel')">Back to Channel</button>
 </div>
 </section>
 
 <section id="wallet" class="hidden">
 <div class="panel">
-<h2>Wallet</h2>
-<h3>0 Coins</h3>
+<h2>Wallet</h2><h3>0 Coins</h3>
 <p>Demo conversion: 25 Coins = ₹1</p>
 <p class="muted">अभी वास्तविक कमाई और Withdrawal चालू नहीं हैं।</p>
 </div>
@@ -168,8 +198,9 @@ small{color:#aaa}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
-const firebaseConfig = {
+const firebaseConfig={
  apiKey:"AIzaSyC730UgvO2I6XbTCi_bd1Je34BKnJoGsSk",
  authDomain:"earntube-india.firebaseapp.com",
  projectId:"earntube-india",
@@ -185,8 +216,19 @@ const db=firebase.firestore();
 
 const FILEBOY_PUBLIC_KEY="3fb692aa-9cfe-4af2-a882-753a6c3e4c3a";
 const FILEBOY_UPLOAD_URL="https://api.fileboy.io/files/upload";
+
+/*
+VIDEO API CONFIGURATION:
+यह endpoint और response format Fileboy account पर
+अलग से verify करना आवश्यक है।
+*/
+const FILEBOY_VIDEO_URL="https://api.fileboy.io/videos/upload";
+const FILEBOY_VIDEO_EMBED="https://fileboy.io/video/embed/";
+
 let currentUser=null;
 let channelData=null;
+let allVideos=[];
+let videoFilter="all";
 
 const $=id=>document.getElementById(id);
 function msg(id,text){$(id).textContent=text}
@@ -227,9 +269,16 @@ function show(id){
  ['home','upload','channel','profile'].forEach(x=>$('nav-'+x).classList.remove('active'));
  $(id).classList.remove('hidden');
  if(['home','upload','channel','profile'].includes(id))$('nav-'+id).classList.add('active');
- if(id==='home')loadPosts();
+ if(id==='home'){loadPosts();loadVideoFeed()}
  if(id==='channel')loadChannel();
  if(id==='profile')loadProfile();
+}
+
+function updateVideoLimit(){
+ const type=$('videoType').value;
+ $('videoLimit').textContent=type==='clip'
+ ? 'Clips: 20 MB • 30 seconds maximum'
+ : 'Long Video: 40 MB • 2 minutes maximum';
 }
 
 function openChannelForm(){
@@ -280,6 +329,146 @@ async function publishPost(){
   msg('uploadMsg','Post publish हो गया!');
   show('home');
  }catch(e){msg('uploadMsg',e.message)}
+}
+
+async function getVideoDuration(file){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(file);
+  const video=document.createElement('video');
+  video.preload='metadata';
+  video.onloadedmetadata=()=>{
+   const duration=video.duration;
+   URL.revokeObjectURL(url);
+   resolve(duration);
+  };
+  video.onerror=()=>{
+   URL.revokeObjectURL(url);
+   reject(Error('Video पढ़ा नहीं जा सका।'));
+  };
+  video.src=url;
+ });
+}
+
+async function publishVideo(){
+ const type=$('videoType').value;
+ const title=$('videoTitle').value.trim();
+ const category=$('videoCategory').value;
+ const file=$('videoFile').files[0];
+
+ if(!title||!file)return msg('videoMsg','Title और Video चुनें।');
+ if(!file.type.startsWith('video/'))return msg('videoMsg','सही Video file चुनें।');
+
+ const maxSize=type==='clip'?20:40;
+ const maxDuration=type==='clip'?30:120;
+
+ if(file.size>maxSize*1024*1024)
+  return msg('videoMsg',`अधिकतम ${maxSize} MB की वीडियो चुनें।`);
+
+ try{
+  msg('videoMsg','Video duration जाँची जा रही है...');
+  const duration=await getVideoDuration(file);
+  if(duration>maxDuration)
+   return msg('videoMsg',`Video ${maxDuration} सेकंड से छोटी होनी चाहिए।`);
+
+  msg('videoMsg','Fileboy पर Upload हो रहा है...');
+  const form=new FormData();
+  form.append('file',file,file.name);
+  form.append('data',JSON.stringify({name:title}));
+
+  const response=await fetch(FILEBOY_VIDEO_URL,{
+   method:'POST',
+   headers:{Authorization:'public '+FILEBOY_PUBLIC_KEY},
+   body:form
+  });
+
+  const result=await response.json();
+
+  /*
+  नीचे result.id की जाँच अनुमानित है।
+  Fileboy के वास्तविक API response के अनुसार
+  इसे verify/adjust करना जरूरी है।
+  */
+  const videoId=result.id||result.data?.id;
+  if(!response.ok||!videoId)
+   throw Error(result.message||result.error||'Fileboy Video API response नहीं मिला।');
+
+  await db.collection('videos').add({
+   title,category,type,
+   videoId,
+   ownerId:currentUser.uid,
+   ownerName:currentUser.displayName||currentUser.email,
+   duration,
+   createdAt:firebase.firestore.FieldValue.serverTimestamp()
+  });
+
+  $('videoTitle').value='';
+  $('videoFile').value='';
+  msg('videoMsg','Video record publish हो गया!');
+  loadVideoFeed();
+ }catch(e){
+  msg('videoMsg','Upload Error: '+e.message);
+ }
+}
+
+function setVideoFilter(type){
+ videoFilter=type;
+ renderVideos();
+}
+
+async function loadVideoFeed(){
+ const box=$('videoFeed');
+ box.textContent='Loading videos...';
+ try{
+  const snap=await db.collection('videos')
+   .orderBy('createdAt','desc').limit(50).get();
+  allVideos=snap.docs.map(d=>({id:d.id,...d.data()}));
+  renderVideos();
+ }catch(e){
+  box.textContent='Video Feed Error: '+e.message;
+ }
+}
+
+function renderVideos(){
+ const box=$('videoFeed');
+ if(!box)return;
+ box.innerHTML='';
+ const term=($('searchBox')?.value||'').toLowerCase();
+
+ const list=allVideos.filter(v=>{
+  const typeOk=videoFilter==='all'||v.type===videoFilter;
+  const searchOk=(v.title||'').toLowerCase().includes(term)||
+   (v.category||'').toLowerCase().includes(term);
+  return typeOk&&searchOk;
+ });
+
+ if(!list.length){
+  box.textContent='अभी कोई Video उपलब्ध नहीं है।';
+  return;
+ }
+
+ list.forEach(v=>{
+  const card=document.createElement('div');
+  card.className='video-card';
+
+  const title=document.createElement('h3');
+  title.textContent=v.title||'Video';
+
+  const info=document.createElement('p');
+  info.className='muted';
+  info.textContent=(v.type==='clip'?'CLIP':'LONG VIDEO')+
+   ' • '+(v.category||'General')+' • '+(v.ownerName||'User');
+
+  const player=document.createElement('iframe');
+  player.className='video-player';
+  player.src=FILEBOY_VIDEO_EMBED+encodeURIComponent(v.videoId);
+  player.allow='autoplay; fullscreen; picture-in-picture';
+  player.allowFullscreen=true;
+  player.loading='lazy';
+  player.title=v.title||'EARNTUBE Video';
+
+  card.append(title,info,player);
+  box.append(card);
+ });
 }
 
 async function loadPosts(){
@@ -420,6 +609,7 @@ async function loadAnalysis(){
   const ch=await db.collection('channels').doc(currentUser.uid).get();
   if(!ch.exists)return;
   const posts=await db.collection('posts').where('ownerId','==',currentUser.uid).get();
+  const videos=await db.collection('videos').where('ownerId','==',currentUser.uid).get();
   let likes=0,comments=0;
   for(const d of posts.docs){
    const [l,c]=await Promise.all([
@@ -430,12 +620,15 @@ async function loadAnalysis(){
   }
   const vals={
    dashName:ch.data().name,dashHandle:ch.data().handle,
-   dashPosts:posts.size,dashLikes:likes,dashComments:comments,
-   aPosts:posts.size,aLikes:likes,aComments:comments
+   dashPosts:posts.size,dashVideos:videos.size,
+   dashLikes:likes,dashComments:comments,
+   aPosts:posts.size,aVideos:videos.size,
+   aLikes:likes,aComments:comments
   };
   Object.entries(vals).forEach(([k,v])=>$(k).textContent=v);
  }catch(e){console.log(e)}
 }
+
 function loadProfile(){
  if(!currentUser)return;
  $('profileName').textContent='Name: '+(currentUser.displayName||'User');
