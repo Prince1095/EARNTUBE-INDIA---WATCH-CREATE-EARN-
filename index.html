@@ -1,639 +1,99 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>EARNTUBE INDIA - WATCH CREATE EARN</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding-bottom:85px;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
-header{position:sticky;top:0;z-index:100;background:#111;border-bottom:1px solid #b88a22;padding:13px;text-align:center;color:#f4c451;font-size:21px;font-weight:bold}
-header small{display:block;font-size:10px;letter-spacing:3px;margin-top:4px}
-main{max-width:700px;margin:auto;padding:12px}
-.panel,.post{background:#171717;border:1px solid #654c1c;border-radius:12px;padding:15px;margin:12px 0}
-h2,h3{color:#f4c451}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#090909;color:white;border:1px solid #76591f;border-radius:7px}
-textarea{min-height:85px}
-button{background:#c99a2e;color:#111;border:0;border-radius:7px;padding:11px 14px;font-weight:bold;cursor:pointer}
-small{color:#aaa}
-.hidden{display:none!important}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.postimg{width:100%;border-radius:9px;margin-top:10px}
-.channel-head{text-align:center}
-.channel-head img{width:105px;height:105px;border-radius:50%;object-fit:cover;border:3px solid #d5a536}
-.bottom-nav{position:fixed;bottom:0;left:0;width:100%;z-index:200;display:grid;grid-template-columns:repeat(4,1fr);background:#111;border-top:1px solid #b88a22;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-.bottom-nav button{background:transparent;color:#aaa;padding:7px 2px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.bottom-nav button.active{color:#f4c451}
-.bottom-nav span{font-size:21px}
-.muted{color:#aaa;font-size:13px}
-.search{border:1px solid #b88a22;border-radius:20px}
-.video-player{width:100%;aspect-ratio:16/9;background:#000;border:0;border-radius:9px}
-.video-card{background:#111;border:1px solid #493816;border-radius:12px;padding:10px;margin:12px 0}
-.video-card h3{margin:8px 0}
-</style>
-</head>
-<body>
-
-<header>👑 EARNTUBE INDIA
-<small>WATCH • CREATE • EARN</small></header>
-
+*{box-sizing:border-box}body{margin:0;padding-bottom:88px;background:#090909;color:#f5f5f5;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:10;background:#111;border-bottom:1px solid #b88a22;padding:14px;text-align:center;color:#f4c451;font-size:22px;font-weight:bold}
+header small{display:block;font-size:10px;letter-spacing:3px;margin-top:4px}main{max-width:700px;margin:auto;padding:12px}
+.panel,.post,.video-card{background:#171717;border:1px solid #654c1c;border-radius:12px;padding:14px;margin:12px 0}
+h2,h3{color:#f4c451}input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#090909;color:white;border:1px solid #76591f;border-radius:7px}
+textarea{min-height:80px}button{background:#c99a2e;color:#111;border:0;border-radius:7px;padding:10px 13px;font-weight:bold;cursor:pointer}
+small,.muted{color:#aaa}.muted{font-size:13px}.hidden{display:none!important}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.postimg{width:100%;border-radius:9px;margin-top:10px}.channel-head{text-align:center}.channel-head img{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #d5a536}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);background:#111;border-top:1px solid #b88a22;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.bottom-nav button{background:transparent;color:#aaa;padding:7px 2px;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}.bottom-nav button.active{color:#f4c451}.bottom-nav span{font-size:21px}
+.search{border:1px solid #b88a22;border-radius:20px}.video-player{width:100%;display:block;background:#000;border:0;border-radius:9px;object-fit:contain}
+.video-player.clip{aspect-ratio:9/16;max-height:75vh}.video-player.long{aspect-ratio:16/9}
+.video-thumb{width:100%;display:block;border-radius:9px;object-fit:cover;background:#050505}.video-thumb.clip{aspect-ratio:9/16;max-height:75vh}.video-thumb.long{aspect-ratio:16/9}
+.thumb-preview{width:100%;max-height:260px;object-fit:contain;border-radius:8px;background:#000}
+.video-card h3{margin:8px 0}.action-count{background:#282016;color:#f4c451;border:1px solid #654c1c}
+</style></head><body>
+<header>👑 EARNTUBE INDIA<small>WATCH • CREATE • EARN</small></header>
 <main>
-<section id="auth" class="panel">
-<h2>Welcome to EARNTUBE INDIA</h2>
-<input id="email" type="email" placeholder="Email Address">
-<input id="password" type="password" placeholder="Password">
-<input id="displayName" placeholder="Your Name (Register only)">
-<div class="actions">
-<button onclick="register()">Register</button>
-<button onclick="login()">Login</button>
-<button onclick="resetPassword()">Forgot Password</button>
-</div>
-<p id="authMsg" class="muted"></p>
-</section>
-
+<section id="auth" class="panel"><h2>Welcome to EARNTUBE INDIA</h2>
+<input id="email" type="email" placeholder="Email Address"><input id="password" type="password" placeholder="Password"><input id="displayName" placeholder="Your Name (Register only)">
+<div class="actions"><button onclick="register()">Register</button><button onclick="login()">Login</button><button onclick="resetPassword()">Forgot Password</button></div><p id="authMsg" class="muted"></p></section>
 <div id="app" class="hidden">
-
-<section id="home">
-<h2>Home Feed</h2>
-<input class="search" id="searchBox" placeholder="🔍 Search videos..." oninput="renderVideos()">
-<div class="actions">
-<button onclick="setVideoFilter('all')">All</button>
-<button onclick="setVideoFilter('clip')">Clips</button>
-<button onclick="setVideoFilter('long')">Long Videos</button>
-</div>
-<h3>🎬 Videos</h3>
-<div id="videoFeed">Loading videos...</div>
-<h3>📸 Community Posts</h3>
-<div id="feed">Loading posts...</div>
-</section>
-
+<section id="home"><h2>Home Feed</h2><input class="search" id="searchBox" placeholder="🔍 Search videos..." oninput="renderVideos()">
+<div class="actions"><button onclick="setVideoFilter('all')">All</button><button onclick="setVideoFilter('clip')">Clips</button><button onclick="setVideoFilter('long')">Long Videos</button></div>
+<h3>🎬 Videos</h3><div id="videoFeed">Loading videos...</div><h3>📸 Community Posts</h3><div id="feed">Loading posts...</div></section>
 <section id="upload" class="hidden">
-<div class="panel">
-<h2>📸 Create Photo Post</h2>
-<input id="postTitle" placeholder="Post Title">
-<select id="postCategory">
-<option>General</option><option>Education</option>
-<option>Entertainment</option><option>Technology</option>
-<option>News</option><option>Sports</option>
-</select>
-<input id="postPhoto" type="file" accept="image/jpeg,image/png,image/webp">
-<p class="muted">One photo only • Maximum 5 MB</p>
-<button onclick="publishPost()">Publish Post</button>
-<p id="uploadMsg" class="muted"></p>
-</div>
-
-<div class="panel">
-<h2>🎥 Upload Video</h2>
-<select id="videoType" onchange="updateVideoLimit()">
-<option value="clip">Clips</option>
-<option value="long">Long Video</option>
-</select>
-<input id="videoTitle" placeholder="Video Title">
-<select id="videoCategory">
-<option>General</option><option>Education</option>
-<option>Entertainment</option><option>Technology</option>
-<option>News</option><option>Sports</option>
-</select>
-<input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime">
-<p id="videoLimit" class="muted">Clips: 20 MB • 30 seconds maximum</p>
-<button onclick="publishVideo()">Upload Video</button>
-<p id="videoMsg" class="muted"></p>
-</div>
-</section>
-
+<div class="panel"><h2>📸 Create Photo Post</h2><input id="postTitle" placeholder="Post Title">
+<select id="postCategory"><option>General</option><option>Education</option><option>Entertainment</option><option>Technology</option><option>News</option><option>Sports</option></select>
+<input id="postPhoto" type="file" accept="image/jpeg,image/png,image/webp"><p class="muted">One photo only • Maximum 5 MB</p><button onclick="publishPost()">Publish Post</button><p id="uploadMsg" class="muted"></p></div>
+<div class="panel"><h2>🎥 Upload Video</h2><select id="videoType" onchange="updateVideoLimit()"><option value="clip">Clips (Vertical 9:16)</option><option value="long">Long Video (16:9)</option></select>
+<input id="videoTitle" placeholder="Video Title"><select id="videoCategory"><option>General</option><option>Education</option><option>Entertainment</option><option>Technology</option><option>News</option><option>Sports</option></select>
+<input id="videoFile" type="file" accept="video/mp4,video/webm,video/quicktime"><p id="videoLimit" class="muted">Clips: 20 MB • 30 seconds maximum • Vertical 9:16</p>
+<div id="thumbnailWrap" class="hidden"><label>Long Video Thumbnail (optional)</label><input id="videoThumbnail" type="file" accept="image/jpeg,image/png,image/webp"><img id="thumbPreview" class="thumb-preview hidden" alt="Thumbnail preview"><p class="muted">JPG, PNG, WebP • Maximum 5 MB</p></div>
+<button onclick="publishVideo()">Upload Video</button><p id="videoMsg" class="muted"></p></div></section>
 <section id="channel" class="hidden">
-<div id="noChannel" class="panel">
-<h2>Create Your Channel</h2>
-<p>अपना EARNTUBE INDIA चैनल बनाइए।</p>
-<button onclick="openChannelForm()">＋ CREATE CHANNEL</button>
-</div>
-
-<div id="createChannelBox" class="panel hidden">
-<h2>Create Channel</h2>
-<input id="channelName" placeholder="Channel Name">
-<input id="channelHandle" placeholder="Handle e.g. @MyChannel">
-<textarea id="channelAbout" placeholder="About Your Channel"></textarea>
-<label>Channel DP</label>
-<input id="channelDP" type="file" accept="image/jpeg,image/png,image/webp">
-<button onclick="createChannel()">Create Channel</button>
-<p id="channelMsg" class="muted"></p>
-</div>
-
-<div id="myChannel" class="panel hidden">
-<div class="channel-head">
-<img id="myDP" alt="Channel DP">
-<h2 id="myChannelName"></h2>
-<p id="myHandle" class="muted"></p>
-<p id="myAbout"></p>
-</div>
-<div class="actions">
-<button onclick="openChannelPage('dashboard')">Channel Dashboard</button>
-<button onclick="openChannelPage('analysis')">Channel Analysis</button>
-<button onclick="openChannelPage('editChannel')">Edit Channel</button>
-</div>
-</div>
-
-<div id="editChannel" class="panel hidden">
-<h2>Edit Channel</h2>
-<input id="editName" placeholder="Channel Name">
-<input id="editHandle" placeholder="@Handle">
-<textarea id="editAbout" placeholder="About"></textarea>
-<label>Change Channel DP</label>
-<input id="editDP" type="file" accept="image/jpeg,image/png,image/webp">
-<button onclick="saveChannel()">Save Changes</button>
-<p id="editMsg" class="muted"></p>
-</div>
-
-<div id="dashboard" class="panel hidden">
-<h2>Channel Dashboard</h2>
-<p>Channel: <b id="dashName"></b></p>
-<p>Handle: <b id="dashHandle"></b></p>
-<p>Total Posts: <b id="dashPosts">0</b></p>
-<p>Total Videos: <b id="dashVideos">0</b></p>
-<p>Total Likes: <b id="dashLikes">0</b></p>
-<p>Total Comments: <b id="dashComments">0</b></p>
-<button onclick="openChannelPage('myChannel')">Back to Channel</button>
-</div>
-
-<div id="analysis" class="panel hidden">
-<h2>Channel Analysis</h2>
-<p>Total Posts: <b id="aPosts">0</b></p>
-<p>Total Videos: <b id="aVideos">0</b></p>
-<p>Total Likes: <b id="aLikes">0</b></p>
-<p>Total Comments: <b id="aComments">0</b></p>
-<p>Total Views: <b>Tracking not available yet</b></p>
-<button onclick="openChannelPage('myChannel')">Back to Channel</button>
-</div>
-</section>
-
-<section id="wallet" class="hidden">
-<div class="panel">
-<h2>Wallet</h2><h3>0 Coins</h3>
-<p>Demo conversion: 25 Coins = ₹1</p>
-<p class="muted">अभी वास्तविक कमाई और Withdrawal चालू नहीं हैं।</p>
-</div>
-</section>
-
-<section id="profile" class="hidden">
-<div class="panel">
-<h2>My Profile</h2>
-<p id="profileName"></p>
-<p id="profileEmail"></p>
-<button onclick="show('channel')">My Channel</button>
-<button onclick="show('wallet')">Wallet</button>
-<button onclick="logout()">Logout</button>
-</div>
-</section>
-</div>
-</main>
-
-<div id="bottomNav" class="bottom-nav hidden">
-<button id="nav-home" class="active" onclick="show('home')"><span>⌂</span>Home</button>
-<button id="nav-upload" onclick="show('upload')"><span>＋</span>Upload</button>
-<button id="nav-channel" onclick="show('channel')"><span>▣</span>Channel</button>
-<button id="nav-profile" onclick="show('profile')"><span>♙</span>Profile</button>
-</div>
-
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
+<div id="noChannel" class="panel"><h2>Create Your Channel</h2><p>अपना EARNTUBE INDIA चैनल बनाइए।</p><button onclick="openChannelForm()">＋ CREATE CHANNEL</button></div>
+<div id="createChannelBox" class="panel hidden"><h2>Create Channel</h2><input id="channelName" placeholder="Channel Name"><input id="channelHandle" placeholder="Handle e.g. @MyChannel"><textarea id="channelAbout" placeholder="About Your Channel"></textarea><label>Channel DP</label><input id="channelDP" type="file" accept="image/jpeg,image/png,image/webp"><button onclick="createChannel()">Create Channel</button><p id="channelMsg" class="muted"></p></div>
+<div id="myChannel" class="panel hidden"><div class="channel-head"><img id="myDP" alt="Channel DP"><h2 id="myChannelName"></h2><p id="myHandle" class="muted"></p><p id="myAbout"></p><p>Subscribers: <b id="mySubscribers">0</b></p></div>
+<div class="actions"><button onclick="openChannelPage('dashboard')">Channel Dashboard</button><button onclick="openChannelPage('analysis')">Channel Analysis</button><button onclick="openChannelPage('editChannel')">Edit Channel</button></div></div>
+<div id="editChannel" class="panel hidden"><h2>Edit Channel</h2><input id="editName" placeholder="Channel Name"><input id="editHandle" placeholder="@Handle"><textarea id="editAbout" placeholder="About"></textarea><label>Change Channel DP</label><input id="editDP" type="file" accept="image/jpeg,image/png,image/webp"><button onclick="saveChannel()">Save Changes</button><p id="editMsg" class="muted"></p></div>
+<div id="dashboard" class="panel hidden"><h2>Channel Dashboard</h2><p>Channel: <b id="dashName"></b></p><p>Handle: <b id="dashHandle"></b></p><p>Subscribers: <b id="dashSubs">0</b></p><p>Total Posts: <b id="dashPosts">0</b></p><p>Total Videos: <b id="dashVideos">0</b></p><p>Total Likes: <b id="dashLikes">0</b></p><p>Total Comments: <b id="dashComments">0</b></p><button onclick="openChannelPage('myChannel')">Back to Channel</button></div>
+<div id="analysis" class="panel hidden"><h2>Channel Analysis</h2><p>Subscribers: <b id="aSubs">0</b></p><p>Total Posts: <b id="aPosts">0</b></p><p>Total Videos: <b id="aVideos">0</b></p><p>Total Likes: <b id="aLikes">0</b></p><p>Total Comments: <b id="aComments">0</b></p><p>Total Views: <b>Tracking not available yet</b></p><button onclick="openChannelPage('myChannel')">Back to Channel</button></div></section>
+<section id="wallet" class="hidden"><div class="panel"><h2>Wallet</h2><h3>0 Coins</h3><p>Demo conversion: 25 Coins = ₹1</p><p class="muted">अभी वास्तविक कमाई और Withdrawal चालू नहीं हैं।</p></div></section>
+<section id="profile" class="hidden"><div class="panel"><h2>My Profile</h2><p id="profileName"></p><p id="profileEmail"></p><button onclick="show('channel')">My Channel</button><button onclick="show('wallet')">Wallet</button><button onclick="logout()">Logout</button></div></section>
+</div></main>
+<div id="bottomNav" class="bottom-nav hidden"><button id="nav-home" class="active" onclick="show('home')"><span>⌂</span>Home</button><button id="nav-upload" onclick="show('upload')"><span>＋</span>Upload</button><button id="nav-channel" onclick="show('channel')"><span>▣</span>Channel</button><button id="nav-profile" onclick="show('profile')"><span>♙</span>Profile</button></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig={
- apiKey:"AIzaSyC730UgvO2I6XbTCi_bd1Je34BKnJoGsSk",
- authDomain:"earntube-india.firebaseapp.com",
- projectId:"earntube-india",
- storageBucket:"earntube-india.firebasestorage.app",
- messagingSenderId:"276096826228",
- appId:"1:276096826228:web:4b4cd111a86706803f4a21",
- measurementId:"G-CGY61K1MH6"
-};
-
-firebase.initializeApp(firebaseConfig);
-const auth=firebase.auth();
-const db=firebase.firestore();
-
-const FILEBOY_PUBLIC_KEY="3fb692aa-9cfe-4af2-a882-753a6c3e4c3a";
-const FILEBOY_UPLOAD_URL="https://api.fileboy.io/files/upload";
-
-/*
-VIDEO API CONFIGURATION:
-यह endpoint और response format Fileboy account पर
-अलग से verify करना आवश्यक है।
-*/
-const FILEBOY_VIDEO_URL="https://api.fileboy.io/videos/upload";
-const FILEBOY_VIDEO_EMBED="https://fileboy.io/video/embed/";
-
-let currentUser=null;
-let channelData=null;
-let allVideos=[];
-let videoFilter="all";
-
-const $=id=>document.getElementById(id);
-function msg(id,text){$(id).textContent=text}
-
-async function register(){
- const e=$('email').value.trim(),p=$('password').value,n=$('displayName').value.trim();
- if(!e||!p||!n)return msg('authMsg','सभी जानकारी भरें।');
- try{
-  const c=await auth.createUserWithEmailAndPassword(e,p);
-  await c.user.updateProfile({displayName:n});
-  await db.collection('users').doc(c.user.uid).set({
-   displayName:n,email:e,createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
- }catch(err){msg('authMsg',err.message)}
-}
-async function login(){
- try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value)}
- catch(e){msg('authMsg',e.message)}
-}
-async function resetPassword(){
- const e=$('email').value.trim();
- if(!e)return msg('authMsg','पहले Email भरें।');
- try{await auth.sendPasswordResetEmail(e);msg('authMsg','Reset email भेज दिया गया।')}
- catch(err){msg('authMsg',err.message)}
-}
+const firebaseConfig={apiKey:"AIzaSyC730UgvO2I6XbTCi_bd1Je34BKnJoGsSk",authDomain:"earntube-india.firebaseapp.com",projectId:"earntube-india",storageBucket:"earntube-india.firebasestorage.app",messagingSenderId:"276096826228",appId:"1:276096826228:web:4b4cd111a86706803f4a21",measurementId:"G-CGY61K1MH6"};
+firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore();
+const FILEBOY_PUBLIC_KEY="3fb692aa-9cfe-4af2-a882-753a6c3e4c3a",FILEBOY_UPLOAD_URL="https://api.fileboy.io/files/upload";
+const FILEBOY_VIDEO_URL="https://api.fileboy.io/videos/upload",FILEBOY_VIDEO_EMBED="https://fileboy.io/video/embed/";
+let currentUser=null,channelData=null,allVideos=[],videoFilter="all";
+const $=id=>document.getElementById(id),msg=(id,t)=>$(id).textContent=t;
+async function register(){const e=$('email').value.trim(),p=$('password').value,n=$('displayName').value.trim();if(!e||!p||!n)return msg('authMsg','सभी जानकारी भरें।');try{const c=await auth.createUserWithEmailAndPassword(e,p);await c.user.updateProfile({displayName:n});await db.collection('users').doc(c.user.uid).set({displayName:n,email:e,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}catch(x){msg('authMsg',x.message)}}
+async function login(){try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value)}catch(e){msg('authMsg',e.message)}}
+async function resetPassword(){const e=$('email').value.trim();if(!e)return msg('authMsg','पहले Email भरें।');try{await auth.sendPasswordResetEmail(e);msg('authMsg','Reset email भेज दिया गया।')}catch(x){msg('authMsg',x.message)}}
 async function logout(){await auth.signOut()}
-
-auth.onAuthStateChanged(user=>{
- currentUser=user;
- $('auth').classList.toggle('hidden',!!user);
- $('app').classList.toggle('hidden',!user);
- $('bottomNav').classList.toggle('hidden',!user);
- if(user){show('home');loadChannel();loadProfile()}
-});
-
-function show(id){
- ['home','upload','channel','wallet','profile'].forEach(x=>$(x).classList.add('hidden'));
- ['home','upload','channel','profile'].forEach(x=>$('nav-'+x).classList.remove('active'));
- $(id).classList.remove('hidden');
- if(['home','upload','channel','profile'].includes(id))$('nav-'+id).classList.add('active');
- if(id==='home'){loadPosts();loadVideoFeed()}
- if(id==='channel')loadChannel();
- if(id==='profile')loadProfile();
-}
-
-function updateVideoLimit(){
- const type=$('videoType').value;
- $('videoLimit').textContent=type==='clip'
- ? 'Clips: 20 MB • 30 seconds maximum'
- : 'Long Video: 40 MB • 2 minutes maximum';
-}
-
-function openChannelForm(){
- $('noChannel').classList.add('hidden');
- $('createChannelBox').classList.remove('hidden');
-}
-function openChannelPage(id){
- ['noChannel','createChannelBox','myChannel','editChannel','dashboard','analysis'].forEach(x=>$(x).classList.add('hidden'));
- $(id).classList.remove('hidden');
- if(id==='dashboard'||id==='analysis')loadAnalysis();
- if(id==='editChannel'&&channelData){
-  $('editName').value=channelData.name||'';
-  $('editHandle').value=channelData.handle||'';
-  $('editAbout').value=channelData.about||'';
- }
-}
-
-async function uploadImage(file){
- if(!file)throw Error('Photo चुनें।');
- if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw Error('JPG, PNG या WebP फोटो चुनें।');
- if(file.size>5*1024*1024)throw Error('Photo 5 MB से छोटी होनी चाहिए।');
- const form=new FormData();
- form.append('file',file);
- form.append('data',JSON.stringify({name:file.name}));
- const res=await fetch(FILEBOY_UPLOAD_URL,{
-  method:'POST',
-  headers:{Authorization:'public '+FILEBOY_PUBLIC_KEY},
-  body:form
- });
- const data=await res.json();
- if(!res.ok||!data.data||!data.data.id)throw Error(data.message||'Photo upload नहीं हुआ।');
- return {fileId:data.data.id,url:'https://api.fileboy.io/files/get/'+data.data.id};
-}
-
-async function publishPost(){
- const title=$('postTitle').value.trim(),file=$('postPhoto').files[0];
- if(!title||!file)return msg('uploadMsg','Title और Photo भरें।');
- try{
-  msg('uploadMsg','Uploading...');
-  const photo=await uploadImage(file);
-  await db.collection('posts').add({
-   title,category:$('postCategory').value,photos:[photo],
-   ownerId:currentUser.uid,
-   ownerName:currentUser.displayName||currentUser.email,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  $('postTitle').value='';$('postPhoto').value='';
-  msg('uploadMsg','Post publish हो गया!');
-  show('home');
- }catch(e){msg('uploadMsg',e.message)}
-}
-
-async function getVideoDuration(file){
- return new Promise((resolve,reject)=>{
-  const url=URL.createObjectURL(file);
-  const video=document.createElement('video');
-  video.preload='metadata';
-  video.onloadedmetadata=()=>{
-   const duration=video.duration;
-   URL.revokeObjectURL(url);
-   resolve(duration);
-  };
-  video.onerror=()=>{
-   URL.revokeObjectURL(url);
-   reject(Error('Video पढ़ा नहीं जा सका।'));
-  };
-  video.src=url;
- });
-}
-
-async function publishVideo(){
- const type=$('videoType').value;
- const title=$('videoTitle').value.trim();
- const category=$('videoCategory').value;
- const file=$('videoFile').files[0];
-
- if(!title||!file)return msg('videoMsg','Title और Video चुनें।');
- if(!file.type.startsWith('video/'))return msg('videoMsg','सही Video file चुनें।');
-
- const maxSize=type==='clip'?20:40;
- const maxDuration=type==='clip'?30:120;
-
- if(file.size>maxSize*1024*1024)
-  return msg('videoMsg',`अधिकतम ${maxSize} MB की वीडियो चुनें।`);
-
- try{
-  msg('videoMsg','Video duration जाँची जा रही है...');
-  const duration=await getVideoDuration(file);
-  if(duration>maxDuration)
-   return msg('videoMsg',`Video ${maxDuration} सेकंड से छोटी होनी चाहिए।`);
-
-  msg('videoMsg','Fileboy पर Upload हो रहा है...');
-  const form=new FormData();
-  form.append('file',file,file.name);
-  form.append('data',JSON.stringify({name:title}));
-
-  const response=await fetch(FILEBOY_VIDEO_URL,{
-   method:'POST',
-   headers:{Authorization:'public '+FILEBOY_PUBLIC_KEY},
-   body:form
-  });
-
-  const result=await response.json();
-
-  /*
-  नीचे result.id की जाँच अनुमानित है।
-  Fileboy के वास्तविक API response के अनुसार
-  इसे verify/adjust करना जरूरी है।
-  */
-  const videoId=result.id||result.data?.id;
-  if(!response.ok||!videoId)
-   throw Error(result.message||result.error||'Fileboy Video API response नहीं मिला।');
-
-  await db.collection('videos').add({
-   title,category,type,
-   videoId,
-   ownerId:currentUser.uid,
-   ownerName:currentUser.displayName||currentUser.email,
-   duration,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-
-  $('videoTitle').value='';
-  $('videoFile').value='';
-  msg('videoMsg','Video record publish हो गया!');
-  loadVideoFeed();
- }catch(e){
-  msg('videoMsg','Upload Error: '+e.message);
- }
-}
-
-function setVideoFilter(type){
- videoFilter=type;
- renderVideos();
-}
-
-async function loadVideoFeed(){
- const box=$('videoFeed');
- box.textContent='Loading videos...';
- try{
-  const snap=await db.collection('videos')
-   .orderBy('createdAt','desc').limit(50).get();
-  allVideos=snap.docs.map(d=>({id:d.id,...d.data()}));
-  renderVideos();
- }catch(e){
-  box.textContent='Video Feed Error: '+e.message;
- }
-}
-
-function renderVideos(){
- const box=$('videoFeed');
- if(!box)return;
- box.innerHTML='';
- const term=($('searchBox')?.value||'').toLowerCase();
-
- const list=allVideos.filter(v=>{
-  const typeOk=videoFilter==='all'||v.type===videoFilter;
-  const searchOk=(v.title||'').toLowerCase().includes(term)||
-   (v.category||'').toLowerCase().includes(term);
-  return typeOk&&searchOk;
- });
-
- if(!list.length){
-  box.textContent='अभी कोई Video उपलब्ध नहीं है।';
-  return;
- }
-
- list.forEach(v=>{
-  const card=document.createElement('div');
-  card.className='video-card';
-
-  const title=document.createElement('h3');
-  title.textContent=v.title||'Video';
-
-  const info=document.createElement('p');
-  info.className='muted';
-  info.textContent=(v.type==='clip'?'CLIP':'LONG VIDEO')+
-   ' • '+(v.category||'General')+' • '+(v.ownerName||'User');
-
-  const player=document.createElement('iframe');
-  player.className='video-player';
-  player.src=FILEBOY_VIDEO_EMBED+encodeURIComponent(v.videoId);
-  player.allow='autoplay; fullscreen; picture-in-picture';
-  player.allowFullscreen=true;
-  player.loading='lazy';
-  player.title=v.title||'EARNTUBE Video';
-
-  card.append(title,info,player);
-  box.append(card);
- });
-}
-
-async function loadPosts(){
- const box=$('feed');box.textContent='Loading posts...';
- try{
-  const snap=await db.collection('posts').orderBy('createdAt','desc').limit(50).get();
-  box.innerHTML='';
-  snap.forEach(doc=>{
-   const p=doc.data(),id=doc.id;
-   const card=document.createElement('div');card.className='post';
-   const h=document.createElement('h3');h.textContent=p.title||'';
-   const owner=document.createElement('small');
-   owner.textContent='By '+(p.ownerName||'User')+' • '+(p.category||'General');
-   card.append(h,owner);
-   (p.photos||[]).forEach(ph=>{
-    const im=document.createElement('img');im.className='postimg';
-    im.src=ph.url;im.alt=p.title||'Post';card.append(im);
-   });
-   const actions=document.createElement('div');actions.className='actions';
-   const like=document.createElement('button');like.textContent='Like';
-   like.onclick=()=>toggleLike(id);
-   const comment=document.createElement('button');comment.textContent='Comments';
-   comment.onclick=()=>showComments(id);
-   actions.append(like,comment);
-   if(currentUser&&p.ownerId===currentUser.uid){
-    const del=document.createElement('button');del.textContent='Delete';
-    del.onclick=()=>deletePost(id);actions.append(del);
-   }
-   card.append(actions);
-   const cb=document.createElement('div');cb.id='comments-'+id;card.append(cb);
-   box.append(card);
-  });
-  if(snap.empty)box.textContent='अभी कोई पोस्ट नहीं है।';
- }catch(e){box.textContent='Feed error: '+e.message}
-}
-
-async function toggleLike(id){
- try{
-  const ref=db.collection('posts').doc(id).collection('likes').doc(currentUser.uid);
-  const s=await ref.get();
-  if(s.exists)await ref.delete();
-  else await ref.set({ownerId:currentUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-  loadPosts();
- }catch(e){alert(e.message)}
-}
-async function deletePost(id){
- if(!confirm('क्या पोस्ट हटाना चाहते हैं?'))return;
- try{await db.collection('posts').doc(id).delete();loadPosts()}
- catch(e){alert(e.message)}
-}
-async function showComments(id){
- const box=$('comments-'+id);
- box.innerHTML='<input id="comment-'+id+'" placeholder="Write a comment"><button id="send-'+id+'">Send</button><div id="commentList-'+id+'"></div>';
- $('send-'+id).onclick=()=>addComment(id);
- try{
-  const s=await db.collection('posts').doc(id).collection('comments').orderBy('createdAt','asc').get();
-  const list=$('commentList-'+id);
-  s.forEach(d=>{
-   const p=document.createElement('p');
-   p.textContent=(d.data().ownerName||'User')+': '+d.data().text;
-   list.append(p);
-  });
- }catch(e){box.append(document.createTextNode(e.message))}
-}
-async function addComment(id){
- const text=$('comment-'+id).value.trim();
- if(!text||text.length>500)return alert('Comment 1 से 500 characters का होना चाहिए।');
- try{
-  await db.collection('posts').doc(id).collection('comments').add({
-   text,ownerId:currentUser.uid,
-   ownerName:currentUser.displayName||currentUser.email,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  showComments(id);
- }catch(e){alert(e.message)}
-}
-
-async function createChannel(){
- const name=$('channelName').value.trim();
- const handle=$('channelHandle').value.trim().toLowerCase();
- const about=$('channelAbout').value.trim();
- const file=$('channelDP').files[0];
- if(!name||!handle||!file)return msg('channelMsg','Name, Handle और DP जरूरी हैं।');
- if(!/^@[a-z0-9_]{3,30}$/.test(handle))return msg('channelMsg','Handle @ से शुरू हो और 3-30 अक्षर का हो।');
- try{
-  msg('channelMsg','Channel बन रहा है...');
-  const old=await db.collection('channels').doc(currentUser.uid).get();
-  if(old.exists)throw Error('आपका Channel पहले से बना हुआ है।');
-  const duplicate=await db.collection('channels').where('handle','==',handle).get();
-  if(!duplicate.empty)throw Error('यह Handle पहले से मौजूद है।');
-  const photo=await uploadImage(file);
-  await db.collection('channels').doc(currentUser.uid).set({
-   ownerId:currentUser.uid,name,handle,about,photoURL:photo.url,
-   createdAt:firebase.firestore.FieldValue.serverTimestamp()
-  });
-  msg('channelMsg','Channel बन गया!');
-  loadChannel();
- }catch(e){msg('channelMsg',e.message)}
-}
-
-async function loadChannel(){
- if(!currentUser)return;
- try{
-  const d=await db.collection('channels').doc(currentUser.uid).get();
-  $('noChannel').classList.toggle('hidden',d.exists);
-  $('createChannelBox').classList.add('hidden');
-  $('myChannel').classList.toggle('hidden',!d.exists);
-  if(d.exists){
-   channelData=d.data();
-   $('myChannelName').textContent=channelData.name||'';
-   $('myHandle').textContent=channelData.handle||'';
-   $('myAbout').textContent=channelData.about||'';
-   $('myDP').src=channelData.photoURL||'';
-  }else channelData=null;
- }catch(e){console.log(e)}
-}
-
-async function saveChannel(){
- if(!channelData)return;
- const name=$('editName').value.trim();
- const handle=$('editHandle').value.trim().toLowerCase();
- const about=$('editAbout').value.trim();
- if(!name||!/^@[a-z0-9_]{3,30}$/.test(handle))return msg('editMsg','सही Name और Handle भरें।');
- try{
-  const duplicate=await db.collection('channels').where('handle','==',handle).get();
-  if(duplicate.docs.some(d=>d.id!==currentUser.uid))throw Error('Handle पहले से मौजूद है।');
-  let photoURL=channelData.photoURL;
-  if($('editDP').files[0])photoURL=(await uploadImage($('editDP').files[0])).url;
-  await db.collection('channels').doc(currentUser.uid).update({name,handle,about,photoURL});
-  msg('editMsg','Channel अपडेट हो गया!');
-  loadChannel();
- }catch(e){msg('editMsg',e.message)}
-}
-
-async function loadAnalysis(){
- if(!currentUser)return;
- try{
-  const ch=await db.collection('channels').doc(currentUser.uid).get();
-  if(!ch.exists)return;
-  const posts=await db.collection('posts').where('ownerId','==',currentUser.uid).get();
-  const videos=await db.collection('videos').where('ownerId','==',currentUser.uid).get();
-  let likes=0,comments=0;
-  for(const d of posts.docs){
-   const [l,c]=await Promise.all([
-    d.ref.collection('likes').get(),
-    d.ref.collection('comments').get()
-   ]);
-   likes+=l.size;comments+=c.size;
-  }
-  const vals={
-   dashName:ch.data().name,dashHandle:ch.data().handle,
-   dashPosts:posts.size,dashVideos:videos.size,
-   dashLikes:likes,dashComments:comments,
-   aPosts:posts.size,aVideos:videos.size,
-   aLikes:likes,aComments:comments
-  };
-  Object.entries(vals).forEach(([k,v])=>$(k).textContent=v);
- }catch(e){console.log(e)}
-}
-
-function loadProfile(){
- if(!currentUser)return;
- $('profileName').textContent='Name: '+(currentUser.displayName||'User');
- $('profileEmail').textContent='Email: '+(currentUser.email||'');
-}
-</script>
-</body>
-</html>
+auth.onAuthStateChanged(u=>{currentUser=u;$('auth').classList.toggle('hidden',!!u);$('app').classList.toggle('hidden',!u);$('bottomNav').classList.toggle('hidden',!u);if(u){show('home');loadChannel();loadProfile()}});
+function show(id){['home','upload','channel','wallet','profile'].forEach(x=>$(x).classList.add('hidden'));['home','upload','channel','profile'].forEach(x=>$('nav-'+x).classList.remove('active'));$(id).classList.remove('hidden');if(['home','upload','channel','profile'].includes(id))$('nav-'+id).classList.add('active');if(id==='home'){loadPosts();loadVideoFeed()}if(id==='channel')loadChannel();if(id==='profile')loadProfile()}
+function updateVideoLimit(){const t=$('videoType').value;$('videoLimit').textContent=t==='clip'?'Clips: 20 MB • 30 seconds maximum • Vertical 9:16':'Long Video: 40 MB • 2 minutes maximum • 16:9';$('thumbnailWrap').classList.toggle('hidden',t!=='long')}
+$('videoThumbnail').addEventListener('change',()=>{const f=$('videoThumbnail').files[0];if(!f){$('thumbPreview').classList.add('hidden');return}if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>5*1024*1024){alert('JPG, PNG या WebP thumbnail अधिकतम 5 MB चुनें।');$('videoThumbnail').value='';return}const old=$('thumbPreview').dataset.url;if(old)URL.revokeObjectURL(old);const u=URL.createObjectURL(f);$('thumbPreview').src=u;$('thumbPreview').dataset.url=u;$('thumbPreview').classList.remove('hidden')});
+function openChannelForm(){$('noChannel').classList.add('hidden');$('createChannelBox').classList.remove('hidden')}
+function openChannelPage(id){['noChannel','createChannelBox','myChannel','editChannel','dashboard','analysis'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');if(id==='dashboard'||id==='analysis')loadAnalysis();if(id==='editChannel'&&channelData){$('editName').value=channelData.name||'';$('editHandle').value=channelData.handle||'';$('editAbout').value=channelData.about||''}}
+async function uploadImage(file){if(!file)throw Error('Photo चुनें।');if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw Error('JPG, PNG या WebP फोटो चुनें।');if(file.size>5*1024*1024)throw Error('Photo 5 MB से छोटी होनी चाहिए।');const f=new FormData();f.append('file',file);f.append('data',JSON.stringify({name:file.name}));const r=await fetch(FILEBOY_UPLOAD_URL,{method:'POST',headers:{Authorization:'public '+FILEBOY_PUBLIC_KEY},body:f});const d=await r.json();if(!r.ok||!d.data?.id)throw Error(d.message||'Photo upload नहीं हुआ।');return{fileId:d.data.id,url:'https://api.fileboy.io/files/get/'+d.data.id}}
+async function publishPost(){const title=$('postTitle').value.trim(),file=$('postPhoto').files[0];if(!title||!file)return msg('uploadMsg','Title और Photo भरें।');try{msg('uploadMsg','Uploading...');const ph=await uploadImage(file);await db.collection('posts').add({title,category:$('postCategory').value,photos:[ph],ownerId:currentUser.uid,ownerName:currentUser.displayName||currentUser.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$('postTitle').value='';$('postPhoto').value='';msg('uploadMsg','Post publish हो गया!');show('home')}catch(e){msg('uploadMsg',e.message)}}
+function getVideoDuration(file){return new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{const d=v.duration;URL.revokeObjectURL(u);resolve(d)};v.onerror=()=>{URL.revokeObjectURL(u);reject(Error('Video पढ़ा नहीं जा सका।'))};v.src=u})}
+async function publishVideo(){const type=$('videoType').value,title=$('videoTitle').value.trim(),category=$('videoCategory').value,file=$('videoFile').files[0],thumb=$('videoThumbnail').files[0];if(!title||!file)return msg('videoMsg','Title और Video चुनें।');if(!file.type.startsWith('video/'))return msg('videoMsg','सही Video file चुनें।');const max=type==='clip'?20:40,seconds=type==='clip'?30:120;if(file.size>max*1048576)return msg('videoMsg',`अधिकतम ${max} MB की वीडियो चुनें।`);if(type==='clip'&&thumb)return msg('videoMsg','Thumbnail अभी केवल Long Video के लिए है।');try{msg('videoMsg','Video duration जाँची जा रही है...');const duration=await getVideoDuration(file);if(duration>seconds)throw Error(`Video ${seconds} सेकंड से छोटी होनी चाहिए।`);msg('videoMsg','Fileboy पर Video Upload हो रहा है...');const f=new FormData();f.append('file',file,file.name);f.append('data',JSON.stringify({name:title}));const r=await fetch(FILEBOY_VIDEO_URL,{method:'POST',headers:{Authorization:'public '+FILEBOY_PUBLIC_KEY},body:f});const d=await r.json();const videoId=d.id||d.data?.id;if(!r.ok||!videoId)throw Error(d.message||d.error||'Video API से ID नहीं मिली।');let thumbnail=null;if(type==='long'&&thumb){msg('videoMsg','Thumbnail Upload हो रहा है...');thumbnail=await uploadImage(thumb)}await db.collection('videos').add({title,category,type,videoId,thumbnailUrl:thumbnail?.url||null,ownerId:currentUser.uid,ownerName:currentUser.displayName||currentUser.email,duration,createdAt:firebase.firestore.FieldValue.serverTimestamp()});$('videoTitle').value='';$('videoFile').value='';$('videoThumbnail').value='';$('thumbPreview').classList.add('hidden');msg('videoMsg','Video publish हो गया!');await loadVideoFeed();show('home')}catch(e){msg('videoMsg','Upload Error: '+e.message)}}
+function setVideoFilter(t){videoFilter=t;renderVideos()}
+async function loadVideoFeed(){const b=$('videoFeed');b.textContent='Loading videos...';try{const s=await db.collection('videos').orderBy('createdAt','desc').limit(50).get();allVideos=s.docs.map(d=>({id:d.id,...d.data()}));renderVideos()}catch(e){b.textContent='Video Feed Error: '+e.message}}
+function makeButton(text,fn){const b=document.createElement('button');b.textContent=text;b.onclick=fn;return b}
+async function renderVideos(){const b=$('videoFeed');if(!b)return;b.innerHTML='';const term=($('searchBox').value||'').toLowerCase(),items=allVideos.filter(v=>(videoFilter==='all'||v.type===videoFilter)&&((v.title||'').toLowerCase().includes(term)||(v.category||'').toLowerCase().includes(term)));if(!items.length){b.textContent='अभी कोई Video उपलब्ध नहीं है।';return}
+for(const v of items){const card=document.createElement('article');card.className='video-card';const h=document.createElement('h3');h.textContent=v.title||'Video';const info=document.createElement('p');info.className='muted';info.textContent=(v.type==='clip'?'CLIP • Vertical 9:16':'LONG VIDEO • 16:9')+' • '+(v.category||'General')+' • '+(v.ownerName||'User');card.append(h,info);
+if(v.thumbnailUrl&&v.type==='long'){const im=document.createElement('img');im.className='video-thumb long';im.src=v.thumbnailUrl;im.alt='Video thumbnail';im.onclick=()=>playVideo(card,v);im.style.cursor='pointer';card.append(im);card.append(makeButton('▶ Play Video',()=>playVideo(card,v)))}else{const p=document.createElement('iframe');p.className='video-player '+(v.type==='clip'?'clip':'long');p.src=FILEBOY_VIDEO_EMBED+encodeURIComponent(v.videoId);p.allow='autoplay; fullscreen; picture-in-picture';p.allowFullscreen=true;p.loading='lazy';p.title=v.title||'EARNTUBE Video';card.append(p)}
+const actions=document.createElement('div');actions.className='actions';const like=makeButton('❤️ Like',()=>toggleVideoLike(v.id));const comment=makeButton('💬 Comment',()=>showVideoComments(v.id,card));const share=makeButton('📤 Share',()=>shareVideo(v));const sub=makeButton('🔔 Subscribe',()=>subscribe(v.ownerId));actions.append(like,comment,share);if(v.ownerId!==currentUser.uid)actions.append(sub);card.append(actions);const stat=document.createElement('p');stat.className='muted';stat.id='vstats-'+v.id;card.append(stat);b.append(card);refreshVideoStats(v.id,stat)}}
+function playVideo(card,v){const p=document.createElement('iframe');p.className='video-player '+(v.type==='clip'?'clip':'long');p.src=FILEBOY_VIDEO_EMBED+encodeURIComponent(v.videoId);p.allow='autoplay; fullscreen; picture-in-picture';p.allowFullscreen=true;p.title=v.title||'EARNTUBE Video';const old=card.querySelector('.video-thumb');if(old)old.replaceWith(p);const btn=card.querySelector('button');if(btn&&btn.textContent.includes('Play'))btn.remove()}
+async function refreshVideoStats(id,el){try{const r=db.collection('videos').doc(id),[l,c]=await Promise.all([r.collection('likes').get(),r.collection('comments').get()]);el.textContent=`${l.size} Likes • ${c.size} Comments`}catch(e){el.textContent=''}}
+async function toggleVideoLike(id){try{const r=db.collection('videos').doc(id).collection('likes').doc(currentUser.uid),s=await r.get();if(s.exists)await r.delete();else await r.set({ownerId:currentUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});renderVideos()}catch(e){alert('Like error: '+e.message)}}
+async function showVideoComments(id,card){let box=card.querySelector('.video-comments');if(box){box.remove();return}box=document.createElement('div');box.className='video-comments';const inp=document.createElement('input');inp.placeholder='अपना comment लिखें';const send=makeButton('Send',async()=>{const t=inp.value.trim();if(!t||t.length>500)return alert('Comment 1 से 500 अक्षर का होना चाहिए।');try{await db.collection('videos').doc(id).collection('comments').add({text:t,ownerId:currentUser.uid,ownerName:currentUser.displayName||currentUser.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});inp.value='';await loadVideoCommentList(id,box)}catch(e){alert('Comment error: '+e.message)}});box.append(inp,send);const list=document.createElement('div');list.className='comment-list';box.append(list);card.append(box);loadVideoCommentList(id,box)}
+async function loadVideoCommentList(id,box){const list=box.querySelector('.comment-list');list.innerHTML='Loading...';try{const s=await db.collection('videos').doc(id).collection('comments').orderBy('createdAt','asc').get();list.innerHTML='';s.forEach(d=>{const p=document.createElement('p');p.textContent=(d.data().ownerName||'User')+': '+d.data().text;list.append(p)});if(s.empty)list.textContent='अभी कोई comment नहीं।'}catch(e){list.textContent='Comments load नहीं हुए: '+e.message}}
+async function subscribe(ownerId){if(ownerId===currentUser.uid)return;try{const ref=db.collection('channels').doc(ownerId);const ch=await ref.get();if(!ch.exists)return alert('इस creator का channel अभी नहीं बना है।');const sref=ref.collection('subscribers').doc(currentUser.uid),s=await sref.get();if(s.exists){await sref.delete();alert('Unsubscribed')}else{await sref.set({ownerId:currentUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});alert('Subscribed!')}renderVideos()}catch(e){alert('Subscribe error: '+e.message)}}
+async function shareVideo(v){const url=location.href.split('#')[0]+'#video-'+v.id;try{if(navigator.share)await navigator.share({title:v.title||'EARNTUBE INDIA',text:'Watch on EARNTUBE INDIA',url});else{await navigator.clipboard.writeText(url);alert('Video link copied!')}}catch(e){if(e.name!=='AbortError')alert('Share नहीं हो सका: '+e.message)}}
+async function loadPosts(){const b=$('feed');b.textContent='Loading posts...';try{const s=await db.collection('posts').orderBy('createdAt','desc').limit(50).get();b.innerHTML='';s.forEach(doc=>{const p=doc.data(),id=doc.id,c=document.createElement('div');c.className='post';const h=document.createElement('h3');h.textContent=p.title||'';const o=document.createElement('small');o.textContent='By '+(p.ownerName||'User')+' • '+(p.category||'General');c.append(h,o);(p.photos||[]).forEach(ph=>{const im=document.createElement('img');im.className='postimg';im.src=ph.url;c.append(im)});const a=document.createElement('div');a.className='actions';a.append(makeButton('❤️ Like',()=>toggleLike(id)),makeButton('💬 Comments',()=>showComments(id)));if(p.ownerId===currentUser.uid)a.append(makeButton('Delete',()=>deletePost(id)));c.append(a);const cb=document.createElement('div');cb.id='comments-'+id;c.append(cb);b.append(c)});if(s.empty)b.textContent='अभी कोई पोस्ट नहीं है।'}catch(e){b.textContent='Feed error: '+e.message}}
+async function toggleLike(id){try{const r=db.collection('posts').doc(id).collection('likes').doc(currentUser.uid),s=await r.get();if(s.exists)await r.delete();else await r.set({ownerId:currentUser.uid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});loadPosts()}catch(e){alert(e.message)}}
+async function deletePost(id){if(!confirm('क्या पोस्ट हटाना चाहते हैं?'))return;try{await db.collection('posts').doc(id).delete();loadPosts()}catch(e){alert(e.message)}}
+async function showComments(id){const box=$('comments-'+id);box.innerHTML='<input id="comment-'+id+'" placeholder="Write a comment"><button id="send-'+id+'">Send</button><div id="commentList-'+id+'"></div>';$('send-'+id).onclick=()=>addComment(id);try{const s=await db.collection('posts').doc(id).collection('comments').orderBy('createdAt','asc').get(),list=$('commentList-'+id);s.forEach(d=>{const p=document.createElement('p');p.textContent=(d.data().ownerName||'User')+': '+d.data().text;list.append(p)})}catch(e){box.append(document.createTextNode(e.message))}}
+async function addComment(id){const t=$('comment-'+id).value.trim();if(!t||t.length>500)return alert('Comment 1 से 500 characters का होना चाहिए।');try{await db.collection('posts').doc(id).collection('comments').add({text:t,ownerId:currentUser.uid,ownerName:currentUser.displayName||currentUser.email,createdAt:firebase.firestore.FieldValue.serverTimestamp()});showComments(id)}catch(e){alert(e.message)}}
+async function createChannel(){const name=$('channelName').value.trim(),handle=$('channelHandle').value.trim().toLowerCase(),about=$('channelAbout').value.trim(),file=$('channelDP').files[0];if(!name||!handle||!file)return msg('channelMsg','Name, Handle और DP जरूरी हैं।');if(!/^@[a-z0-9_]{3,30}$/.test(handle))return msg('channelMsg','Handle @ से शुरू हो और 3-30 अक्षर का हो।');try{msg('channelMsg','Channel बन रहा है...');const old=await db.collection('channels').doc(currentUser.uid).get();if(old.exists)throw Error('आपका Channel पहले से बना हुआ है।');const dup=await db.collection('channels').where('handle','==',handle).get();if(!dup.empty)throw Error('यह Handle पहले से मौजूद है।');const ph=await uploadImage(file);await db.collection('channels').doc(currentUser.uid).set({ownerId:currentUser.uid,name,handle,about,photoURL:ph.url,createdAt:firebase.firestore.FieldValue.serverTimestamp()});msg('channelMsg','Channel बन गया!');loadChannel()}catch(e){msg('channelMsg',e.message)}}
+async function loadChannel(){if(!currentUser)return;try{const d=await db.collection('channels').doc(currentUser.uid).get();$('noChannel').classList.toggle('hidden',d.exists);$('createChannelBox').classList.add('hidden');$('myChannel').classList.toggle('hidden',!d.exists);if(d.exists){channelData=d.data();$('myChannelName').textContent=channelData.name||'';$('myHandle').textContent=channelData.handle||'';$('myAbout').textContent=channelData.about||'';$('myDP').src=channelData.photoURL||'';const s=await d.ref.collection('subscribers').get();$('mySubscribers').textContent=s.size}else channelData=null}catch(e){console.log(e)}}
+async function saveChannel(){if(!channelData)return;const name=$('editName').value.trim(),handle=$('editHandle').value.trim().toLowerCase(),about=$('editAbout').value.trim();if(!name||!/^@[a-z0-9_]{3,30}$/.test(handle))return msg('editMsg','सही Name और Handle भरें।');try{const dup=await db.collection('channels').where('handle','==',handle).get();if(dup.docs.some(d=>d.id!==currentUser.uid))throw Error('Handle पहले से मौजूद है।');let photoURL=channelData.photoURL;if($('editDP').files[0])photoURL=(await uploadImage($('editDP').files[0])).url;await db.collection('channels').doc(currentUser.uid).update({name,handle,about,photoURL});msg('editMsg','Channel अपडेट हो गया!');loadChannel()}catch(e){msg('editMsg',e.message)}}
+async function loadAnalysis(){if(!currentUser)return;try{const ch=await db.collection('channels').doc(currentUser.uid).get();if(!ch.exists)return;const [posts,videos,subs]=await Promise.all([db.collection('posts').where('ownerId','==',currentUser.uid).get(),db.collection('videos').where('ownerId','==',currentUser.uid).get(),ch.ref.collection('subscribers').get()]);let likes=0,comments=0;for(const d of videos.docs){const [l,c]=await Promise.all([d.ref.collection('likes').get(),d.ref.collection('comments').get()]);likes+=l.size;comments+=c.size}for(const d of posts.docs){const [l,c]=await Promise.all([d.ref.collection('likes').get(),d.ref.collection('comments').get()]);likes+=l.size;comments+=c.size}const vals={dashName:ch.data().name,dashHandle:ch.data().handle,dashSubs:subs.size,dashPosts:posts.size,dashVideos:videos.size,dashLikes:likes,dashComments:comments,aSubs:subs.size,aPosts:posts.size,aVideos:videos.size,aLikes:likes,aComments:comments};Object.entries(vals).forEach(([k,v])=>$(k).textContent=v)}catch(e){console.log(e)}}
+function loadProfile(){if(!currentUser)return;$('profileName').textContent='Name: '+(currentUser.displayName||'User');$('profileEmail').textContent='Email: '+(currentUser.email||'')}
+</script></body></html>
